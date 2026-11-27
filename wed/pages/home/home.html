@@ -14,21 +14,45 @@
         }
 
         body {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            /* Tạo nền xanh đậm phối hợp gradient lấp lánh sâu thẳm */
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            color: #333;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* Hiệu ứng các hạt lấp lánh chìm phía sau nền */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(white 1px, transparent 1px), radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
         }
 
         /* Header */
         header {
-            background-color: #ffffff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(10px);
             padding: 12px 40px;
             display: flex;
             align-items: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            justify-content: space-between;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .logo-area {
@@ -37,158 +61,243 @@
             gap: 10px;
             font-weight: bold;
             font-size: 20px;
-            color: #1e3c72;
+            color: #ffffff;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
         }
 
         .logo-icon {
-            background: #1e3c72;
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
             color: white;
-            padding: 6px 10px;
+            padding: 6px 12px;
             border-radius: 8px;
             font-size: 18px;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.6);
         }
 
         .nav-link {
-            margin-left: 30px;
             text-decoration: none;
-            color: #1e3c72;
+            color: #cbd5e1;
             font-weight: 600;
-            border-bottom: 2px solid #1e3c72;
-            padding-bottom: 4px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
         }
 
-        /* Main Container */
+        .nav-link:hover {
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            border-color: #38bdf8;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Main Container bọc khung trắng nổi bật */
         .main-container {
-            background: #ffffff;
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 50px 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
             width: 90%;
+            max-width: 1100px;
+            margin: 120px auto 50px auto;
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+            color: #1e293b;
         }
 
         .main-title {
-            font-size: 32px;
-            color: #1e3c72;
-            margin-bottom: 15px;
-            font-weight: 700;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #1e3c72, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .main-subtitle {
-            font-size: 16px;
-            color: #555;
-            max-width: 800px;
-            margin: 0 auto 40px auto;
-            line-height: 1.6;
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 40px;
         }
 
-        /* Cards Grid */
+        /* Các thẻ Card chức năng */
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-            margin-top: 20px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
         }
 
         .card {
-            background: #fff;
-            border: 2px solid #eaeaea;
-            border-radius: 16px;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
             padding: 30px 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
         }
 
+        /* Hiệu ứng sáng lấp lánh khi di chuột vào thẻ */
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-        }
-
-        /* Card specific borders */
-        .card.theory {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.15);
             border-color: #3b82f6;
         }
 
-        .card.practice {
-            border-color: #10b981;
-        }
-
-        .card.exam {
-            border-color: #ef4444;
-        }
-
         .card-icon {
-            font-size: 48px;
-            margin-bottom: 20px;
+            font-size: 36px;
+            margin-bottom: 15px;
         }
 
         .card-title {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 700;
-            color: #222;
-            margin-bottom: 15px;
+            color: #1e293b;
+            margin-bottom: 10px;
         }
 
         .card-desc {
             font-size: 14px;
-            color: #666;
-            line-height: 1.5;
+            color: #64748b;
+            line-height: 1.6;
             margin-bottom: 25px;
-            flex-grow: 1;
         }
 
-        /* Buttons */
+        /* Các nút bấm lấp lánh màu sắc */
         .btn {
-            display: inline-block;
             text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
             font-weight: 600;
+            font-size: 14px;
             color: white;
-            transition: background 0.2s;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
 
         .btn-theory {
-            background-color: #3b82f6;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
         }
 
         .btn-theory:hover {
-            background-color: #2563eb;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+            filter: brightness(1.1);
         }
 
         .btn-practice {
-            background-color: #10b981;
+            background: linear-gradient(135deg, #10b981, #059669);
         }
 
         .btn-practice:hover {
-            background-color: #059669;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+            filter: brightness(1.1);
         }
 
         .btn-exam {
-            background-color: #ef4444;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
         }
 
         .btn-exam:hover {
-            background-color: #dc2626;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+            filter: brightness(1.1);
         }
 
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #cbd5e1;
-            font-size: 14px;
+        /* Thích ứng trên màn hình nhỏ */
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-container {
+                padding: 25px;
+                margin-top: 100px;
+            }
+        }
+
+        /* Các hình cỏ 4 lá mờ mờ ở 4 góc */
+        .corner-clover {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            background-image: url('https://cdn-icons-png.flaticon.com/128/781/781512.png');
+            /* Icon cỏ 4 lá */
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            /* Độ mờ ảo */
+            z-index: 0;
+            pointer-events: none;
+            /* Không cản trở việc bấm chuột */
+            filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.3));
+        }
+
+        .clover-top-left {
+            top: 20px;
+            left: 20px;
+            transform: rotate(-15deg);
+        }
+
+        .clover-top-right {
+            top: 20px;
+            right: 20px;
+            transform: rotate(15deg);
+        }
+
+        .clover-bottom-left {
+            bottom: 20px;
+            left: 20px;
+            transform: rotate(45deg);
+        }
+
+        .clover-bottom-right {
+            bottom: 20px;
+            right: 20px;
+            transform: rotate(-30deg);
+        }
+
+        .clover-top-left {
+            top: 20px;
+            left: 20px;
+            transform: rotate(-15deg);
+        }
+
+        .clover-top-right {
+            top: 20px;
+            right: 20px;
+            transform: rotate(15deg);
+        }
+
+        .clover-bottom-left {
+            bottom: 20px;
+            left: 20px;
+            transform: rotate(45deg);
+        }
+
+        .clover-bottom-right {
+            bottom: 20px;
+            right: 20px;
+            transform: rotate(-30deg);
         }
     </style>
 </head>
 
 <body>
+    <!-- 4 hình cỏ 4 lá mờ ở 4 góc màn hình -->
+    <div class="corner-clover clover-top-left"></div>
+    <div class="corner-clover clover-top-right"></div>
+    <div class="corner-clover clover-bottom-left"></div>
+    <div class="corner-clover clover-bottom-right"></div>
 
+    <!-- Header, Main Container và các nội dung cũ của bạn giữ nguyên ở đây -->
     <!-- Header -->
     <header>
         <div class="logo-area">
@@ -216,7 +325,8 @@
                     </p>
                 </div>
                 <!-- Đường dẫn trỏ tới file ly_thuyet.html tương ứng với cấu trúc thư mục của bạn -->
-                <a href="../ly_thuyet/lythuyet.html" class="btn btn-theory">Xem Lý Thuyết</a>
+                <a href="http://127.0.0.1:5500/wed/pages/ly_thuyet/ly_thuyet.html" class="btn btn-theory">Xem Lý
+                    Thuyết</a>
             </div>
 
             <!-- Card Bài Tập -->
