@@ -4,100 +4,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luyện đề Toán 12 | Math_TTTTTH</title>
+    <title>Math_TTTTTH - Luyện Đề Toán 12 (Cấu Trúc Mới 22 Câu)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
     <style>
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #f4f7f6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            color: #333;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #1f2937;
+            line-height: 1.65;
         }
 
-        /* 1. Thanh Header ở trên cùng */
-        header {
+        /* Thanh điều hướng phía trên */
+        .top-navbar {
+            height: 52px;
             background-color: #ffffff;
-            padding: 12px 40px;
+            border-bottom: 1px solid #e5e7eb;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            z-index: 10;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .logo-area {
+        .brand {
             display: flex;
             align-items: center;
             gap: 10px;
             font-weight: bold;
-            font-size: 20px;
-            color: #1e3c72;
-        }
-
-        .logo-icon {
-            background: #1e3c72;
-            color: white;
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 18px;
-        }
-
-        .nav-link {
+            color: #1d4ed8;
             text-decoration: none;
-            color: #1e3c72;
-            font-weight: 600;
+            font-size: 16px;
         }
 
-        .nav-link:hover {
-            text-decoration: underline;
+        .brand-badge {
+            width: 28px;
+            height: 28px;
+            background-color: #1d4ed8;
+            color: #ffffff;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
         }
 
-        /* 2. Khung chứa phần thân bên dưới header */
+        .top-menu {
+            display: flex;
+            gap: 80px;
+            font-size: 14px;
+        }
+
+        .top-menu a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .top-menu a:hover,
+        .top-menu a.active-top {
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+
+        /* Khung chính: Sidebar + Nội dung */
         .main-wrapper {
             display: flex;
-            flex: 1;
+            min-height: calc(100vh - 52px);
         }
 
-        /* 3. Sidebar mục lục bên trái */
+        /* Sidebar mục lục đề thi bên trái */
         .sidebar {
-            width: 260px;
-            background-color: #2c3e50;
-            color: #ecf0f1;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
+            width: 250px;
+            flex-shrink: 0;
+            background-color: #263849;
+            color: #e2e8f0;
+            padding: 18px 12px;
         }
 
-        .sidebar-header {
-            margin-bottom: 25px;
+        .sidebar-title {
             text-align: center;
-        }
-
-        .site-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #3498db;
-            text-transform: uppercase;
-        }
-
-        .nav-section {
-            margin-bottom: 25px;
-        }
-
-        .nav-section h3 {
             font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #60a5fa;
+            margin-bottom: 16px;
+        }
+
+        .chapter-heading {
+            font-size: 11px;
+            font-weight: bold;
             text-transform: uppercase;
-            color: #95a5a6;
-            margin-bottom: 10px;
-            padding-left: 5px;
+            color: #cbd5e1;
+            margin: 16px 6px 8px;
+            line-height: 1.4;
         }
 
         .nav-list {
@@ -105,98 +120,1064 @@
         }
 
         .nav-list li {
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
-        .nav-list a {
-            text-decoration: none;
-            color: #ecf0f1;
+        .nav-link {
             display: block;
-            padding: 8px 10px;
-            border-radius: 5px;
-            transition: background 0.3s;
+            padding: 9px 12px;
+            border-radius: 6px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 13px;
+            line-height: 1.4;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .nav-link.active {
+            background-color: #3b4f63;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Khu vực nội dung bên phải */
+        .main-content {
+            flex: 1;
+            padding: 20px 28px 40px;
+        }
+
+        .exam-section {
+            display: none;
+        }
+
+        .exam-section.active {
+            display: block;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Header của đề thi kèm đồng hồ đếm ngược */
+        .exam-header-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .exam-title-group h1 {
+            font-size: 20px;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .exam-meta {
+            font-size: 13.5px;
+            color: #6b7280;
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 10px 16px;
+            border-radius: 8px;
+        }
+
+        .timer-display {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1d4ed8;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .btn-timer {
+            padding: 6px 12px;
+            background-color: #1d4ed8;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-timer:hover {
+            background-color: #1e40af;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: #1d4ed8;
+            margin-bottom: 4px;
+        }
+
+        .part-subtitle {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 14px;
+        }
+
+        /* Câu hỏi trắc nghiệm */
+        .quiz-item {
+            padding: 14px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            background-color: #fafafa;
+        }
+
+        .quiz-question {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px 16px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: #1d4ed8;
+            background-color: #eff6ff;
+        }
+
+        .quiz-option.correct {
+            border-color: #16a34a;
+            background-color: #dcfce7;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .quiz-option.wrong {
+            border-color: #dc2626;
+            background-color: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        /* Bảng câu hỏi Đúng / Sai (Phần II) */
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            background-color: #ffffff;
             font-size: 14px;
         }
 
-        .nav-list a:hover,
-        .nav-list a.active {
-            background-color: #34495e;
+        .tf-table th,
+        .tf-table td {
+            border: 1px solid #d1d5db;
+            padding: 8px 12px;
+            text-align: left;
         }
 
-        /* 4. Khu vực nội dung chính ở bên phải */
-        .main-content {
-            flex: 1;
-            padding: 40px;
+        .tf-table th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 600;
         }
 
-        .content-header {
+        .tf-table th.center,
+        .tf-table td.center {
+            text-align: center;
+            width: 75px;
+        }
+
+        .tf-row.correct-row {
+            background-color: #dcfce7;
+        }
+
+        .tf-row.wrong-row {
+            background-color: #fee2e2;
+        }
+
+        .quiz-explain {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            background-color: #eff6ff;
+            border-left: 3px solid #1d4ed8;
+            border-radius: 4px;
+            font-size: 13.5px;
+            color: #1e3a8a;
+        }
+
+        /* Câu hỏi trả lời ngắn */
+        .short-answer-input {
+            margin-top: 8px;
+            padding: 8px 12px;
+            width: 240px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .short-answer-input.correct-input {
+            border-color: #16a34a;
+            background-color: #dcfce7;
+            font-weight: bold;
+        }
+
+        .short-answer-input.wrong-input {
+            border-color: #dc2626;
+            background-color: #fee2e2;
+        }
+
+        /* Thanh nộp bài */
+        .submit-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
             background-color: #ffffff;
-            padding: 20px 30px;
+            border: 1px solid #e5e7eb;
             border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            margin-bottom: 30px;
+            padding: 16px 24px;
+            margin-bottom: 18px;
         }
 
-        .page-title {
-            font-size: 26px;
-            color: #2c3e50;
+        .btn-group {
+            display: flex;
+            gap: 10px;
         }
 
-        .content-body {
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            line-height: 1.6;
+        .btn-submit {
+            padding: 10px 20px;
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
         }
 
-        .content-body h2 {
-            color: #2c3e50;
-            margin-bottom: 15px;
+        .btn-submit:hover {
+            background-color: #15803d;
+        }
+
+        .btn-reset {
+            padding: 10px 16px;
+            background-color: #e5e7eb;
+            color: #374151;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-reset:hover {
+            background-color: #d1d5db;
+        }
+
+        .result-summary {
+            font-size: 14.5px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        /* Cụm nút chuyển đề trước / sau */
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 22px;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            padding: 10px 18px;
+            background-color: #263849;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #1a2733;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .top-menu {
+                gap: 20px;
+            }
+
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Thanh Header trên cùng -->
-    <!-- Thanh Header trên cùng -->
-    <header>
-        <!-- Biến Logo thành nút bấm về trang chủ luôn cho tiện -->
-        <a href="../home/home.html" class="logo-area" style="text-decoration: none;">
-            <span class="logo-icon">M</span>
-            <span style="color: #1e3c72;">Math_TTTTTH</span>
+    <!-- Thanh điều hướng phía trên -->
+    <header class="top-navbar">
+        <a href="#" class="brand" onclick="moDe(1); return false;">
+            <span class="brand-badge">M</span>
+            <span>Math_TTTTTH</span>
         </a>
-        <a href="http://127.0.0.1:5500/wed/pages/ly_thuyet/ly_thuyet.html" class="nav-link">Lý Thuyết </a>
-        <a href="http://127.0.0.1:5500/wed/pages/bai_tap/bai_tap.html" class="nav-link">Bài Tập</a>
-        <!-- Nút Trang chủ bên phải -->
-        <a href="../home/home.html" class="nav-link">Trang chủ</a>
+        <nav class="top-menu">
+            <a href="bai_tap.html">Bài Tập</a>
+            <a href="#luyende" class="active-top" onclick="moDe(1); return false;">Luyện Đề</a>
+            <a href="toan12_day_du.html">Lý Thuyết</a>
+        </nav>
     </header>
 
-    <!-- Phần thân chứa Sidebar và Nội dung -->
+    <!-- Phần thân: Sidebar và Nội dung -->
     <div class="main-wrapper">
+        <!-- Sidebar Mục lục đề thi bên trái -->
+        <aside class="sidebar">
+            <div class="sidebar-title">DANH SÁCH ĐỀ THI</div>
 
-        <!-- Sidebar Mục lục bên trái -->
-        <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="site-title">Mục Lục</div>
-            </div>
+            <div class="chapter-heading">ĐỀ KIỂM TRA HỌC KÌ I</div>
+            <ul class="nav-list">
+                <li><a href="#de-1" class="nav-link active" data-de="1" onclick="moDe(1); return false;">1. Đề kiểm tra
+                        Giữa kì 1</a></li>
+                <li><a href="#de-2" class="nav-link" data-de="2" onclick="moDe(2); return false;">2. Đề kiểm tra Cuối kì
+                        1</a></li>
+            </ul>
 
-            <div class="nav-section">
-                <ul class="nav-list">
-                    <li><a href="#"></a><b>CHƯƠNG I. ỨNG DỤNG ĐẠO HÀM ĐỂ KHẢO SÁT VÀ VẼ ĐỒ THỊ HÀM SỐ</b></a></li>
-                    <li><a href="#" class="active">Bài 1: Tính đơn điệu và cực trị của hàm số</a></li>
-                    <li><a href="#">Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số</a></li>
-                    <li><a href="#">Bài 3. Đường tiệm cận của đồ thị hàm số</a></li>
-                    <li><a href="#">Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số</a></li>
-                    <li><a href="#">Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn</a></li>
-                    <li><a href="#"></a><b>CHƯƠNG II. VECTƠ VÀ HỆ TRỤC TOẠ ĐỘ TRONG KHÔNG GIAN</b></a></li>
-                    <li><a href="#">Bài 6. Vectơ trong không gian</a></li>
-                    <li><a href="#">Bài 7. Hệ trục toạ độ trong không gian</a></li>
-                    <li><a href="#">Bài 8. Biểu thức toạ độ của các phép toán vectơ</a></li>
-                    <li><a href="#"><b>CHƯƠNG III.CÁC SỐ ĐẶC TRƯNG ĐO MỨC ĐỘ PHẦN TÁN CỦA MẪU SỐ LIỆU GHÉP NHÓM</b></a>
-                    </li>
-                    <li><a href="#">Bài 9. Khoảng biến thiên và khoáng tư phân vị</a></li>
-                    <li><a href="#">Bài 10. Phương sai và độ lệch chuân</a></li>
-                </ul>
-            </div>
+            <div class="chapter-heading">ĐỀ KIỂM TRA HỌC KÌ II</div>
+            <ul class="nav-list">
+                <li><a href="#de-3" class="nav-link" data-de="3" onclick="moDe(3); return false;">3. Đề kiểm tra Giữa kì
+                        2</a></li>
+                <li><a href="#de-4" class="nav-link" data-de="4" onclick="moDe(4); return false;">4. Đề kiểm tra Cuối kì
+                        2</a></li>
+            </ul>
+
+            <div class="chapter-heading">KỲ THI TỐT NGHIỆP THPT</div>
+            <ul class="nav-list">
+                <li><a href="#de-5" class="nav-link" data-de="5" onclick="moDe(5); return false;">5. Đề thi Minh họa
+                        THPT Quốc gia</a></li>
+            </ul>
+        </aside>
+
+        <!-- Nội dung đề thi bên phải -->
+        <main class="main-content" id="noi-dung-de"></main>
+    </div>
+
+    <script>
+        const danhSachDe = [
+            {
+                id: 1,
+                tenNgan: "Đề Giữa kì 1",
+                tieuDe: "Đề Kiểm Tra Giữa Học Kì I - Toán 12",
+                moTa: "Cấu trúc mới: 12 câu nhiều lựa chọn + 4 câu Đúng/Sai + 6 câu Trả lời ngắn • Thời gian: 90 phút",
+                thoiGianPhut: 90,
+                phan1: [
+                    { q: "Câu 1: Cho hàm số $y = -x^3 + 3x^2 - 1$. Hàm số đồng biến trên khoảng nào sau đây?", opts: ["$(0; 2)$", "$(-\\infty; 0)$", "$(2; +\\infty)$", "$(-1; 1)$"], ans: 0, exp: "$y' = -3x^2 + 6x > 0 \\Leftrightarrow 0 < x < 2$." },
+                    { q: "Câu 2: Điểm cực đại của đồ thị hàm số $y = x^3 - 3x + 2$ là:", opts: ["$M(-1; 4)$", "$N(1; 0)$", "$P(0; 2)$", "$Q(-1; 0)$"], ans: 0, exp: "$y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Qua $x = -1$, $y'$ đổi dấu từ $+$ sang $-$, $y(-1) = 4$." },
+                    { q: "Câu 3: Giá trị lớn nhất của hàm số $y = \\dfrac{x - 2}{x + 1}$ trên đoạn $[0; 2]$ là:", opts: ["$0$", "$-2$", "$1$", "$\\dfrac{1}{3}$"], ans: 0, exp: "$y' = \\dfrac{3}{(x+1)^2} > 0$ nên hàm đồng biến trên $[0; 2]$, $\\max y = y(2) = 0$." },
+                    { q: "Câu 4: Tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \\dfrac{2x + 1}{x - 3}$ lần lượt là:", opts: ["$x = 3$ và $y = 2$", "$x = 2$ và $y = 3$", "$x = -3$ và $y = 2$", "$x = 3$ và $y = -\\dfrac{1}{3}$"], ans: 0, exp: "Nghiệm mẫu $x = 3$ (TCĐ), $\\lim_{x \\to \\pm\\infty} y = 2$ (TCN)." },
+                    { q: "Câu 5: Hàm số $y = x^4 - 2x^2 + 3$ có bao nhiêu điểm cực trị?", opts: ["$3$", "$1$", "$2$", "$0$"], ans: 0, exp: "$y' = 4x^3 - 4x = 0$ có 3 nghiệm phân biệt $x \\in \\{-1; 0; 1\\}$." },
+                    { q: "Câu 6: Hàm số nào dưới đây nghịch biến trên $\\mathbb{R}$?", opts: ["$y = -x^3 - 3x + 1$", "$y = x^3 + 3x$", "$y = \\dfrac{x - 1}{x + 1}$", "$y = -x^4 - 2x^2$"], ans: 0, exp: "$y' = -3x^2 - 3 < 0, \\forall x \\in \\mathbb{R}$." },
+                    { q: "Câu 7: Giá trị nhỏ nhất của hàm số $f(x) = x^3 - 3x^2 - 9x + 2$ trên đoạn $[-2; 0]$ bằng:", opts: ["$0$", "$-25$", "$7$", "$2$"], ans: 0, exp: "$f'(x) = 3x^2 - 6x - 9 = 0 \\Leftrightarrow x = -1 \\in [-2; 0]$. Tính $f(-2)=0, f(-1)=7, f(0)=2 \\Rightarrow \\min = 0$." },
+                    { q: "Câu 8: Tiệm cận xiên của đồ thị hàm số $y = \\dfrac{x^2 + 3x - 1}{x + 1}$ là đường thẳng:", opts: ["$y = x + 2$", "$y = x + 3$", "$y = x - 1$", "$y = 2x + 1$"], ans: 0, exp: "Chia đa thức được $y = x + 2 - \\dfrac{3}{x + 1}$, nên tiệm cận xiên là $y = x + 2$." },
+                    { q: "Câu 9: Tâm đối xứng của đồ thị hàm số $y = \\dfrac{3x - 1}{x - 2}$ có toạ độ là:", opts: ["$(2; 3)$", "$(3; 2)$", "$(-2; 3)$", "$(2; -1)$"], ans: 0, exp: "Giao điểm hai tiệm cận $x = 2$ và $y = 3$ là $I(2; 3)$." },
+                    { q: "Câu 10: Hàm số $y = \\dfrac{2x - 1}{x + 1}$ có bao nhiêu điểm cực trị?", opts: ["$0$", "$1$", "$2$", "$3$"], ans: 0, exp: "$y' = \\dfrac{3}{(x+1)^2} > 0, \\forall x \\ne -1$ nên hàm không có cực trị." },
+                    { q: "Câu 11: Tìm $m$ để hàm số $y = \\dfrac{1}{3}x^3 - mx^2 + (m + 2)x - 1$ đồng biến trên $\\mathbb{R}$.", opts: ["$-1 \\le m \\le 2$", "$m < -1$ hoặc $m > 2$", "$-2 \\le m \\le 1$", "$m \\ge 2$"], ans: 0, exp: "$y' = x^2 - 2mx + m + 2 \\ge 0, \\forall x \\Leftrightarrow \\Delta' = m^2 - m - 2 \\le 0 \\Leftrightarrow -1 \\le m \\le 2$." },
+                    { q: "Câu 12: Đồ thị hàm số $y = -x^3 + 3x^2 - 2$ cắt trục tung tại điểm có tung độ bằng:", opts: ["$-2$", "$0$", "$2$", "$1$"], ans: 0, exp: "Thay $x = 0$ vào hàm số ta được $y = -2$." }
+                ],
+                phan2: [
+                    {
+                        q: "Câu 1: Cho hàm số $y = f(x) = x^3 - 3x^2 + 2$. Xét tính đúng sai của các mệnh đề sau:",
+                        items: [
+                            { text: "a) Tập xác định của hàm số là $\\mathcal{D} = \\mathbb{R}$.", ans: true },
+                            { text: "b) Đạo hàm của hàm số là $f'(x) = 3x^2 - 6x$.", ans: true },
+                            { text: "c) Hàm số đồng biến trên khoảng $(0; 2)$.", ans: false },
+                            { text: "d) Giá trị cực tiểu của hàm số bằng $-2$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Đúng. c) Sai vì $f'(x) < 0$ trên $(0; 2)$ nên hàm nghịch biến. d) Đúng vì $y_{\\text{CT}} = f(2) = -2$."
+                    },
+                    {
+                        q: "Câu 2: Cho hàm số $y = \\dfrac{2x - 1}{x - 1}$ có đồ thị $(C)$:",
+                        items: [
+                            { text: "a) Đồ thị $(C)$ có tiệm cận đứng là đường thẳng $x = 1$.", ans: true },
+                            { text: "b) Đồ thị $(C)$ có tiệm cận ngang là đường thẳng $y = 2$.", ans: true },
+                            { text: "c) Hàm số đồng biến trên các khoảng $(-\\infty; 1)$ và $(1; +\\infty)$.", ans: false },
+                            { text: "d) Giao điểm của $(C)$ với trục hoành là $A\\left(\\dfrac{1}{2}; 0\\right)$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Đúng. c) Sai vì $y' = \\dfrac{-1}{(x-1)^2} < 0$ nên hàm nghịch biến trên từng khoảng xác định. d) Đúng."
+                    },
+                    {
+                        q: "Câu 3: Cho hàm số $f(x) = x + \\dfrac{4}{x}$ xét trên đoạn $[1; 4]$:",
+                        items: [
+                            { text: "a) Hàm số liên tục trên đoạn $[1; 4]$.", ans: true },
+                            { text: "b) Phương trình $f'(x) = 0$ có hai nghiệm thuộc $[1; 4]$.", ans: false },
+                            { text: "c) Giá trị nhỏ nhất của $f(x)$ trên $[1; 4]$ bằng $4$.", ans: true },
+                            { text: "d) Giá trị lớn nhất của $f(x)$ trên $[1; 4]$ bằng $5$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Sai vì $f'(x) = 1 - \\dfrac{4}{x^2} = 0$ chỉ có 1 nghiệm $x = 2 \\in [1; 4]$. c) Đúng ($f(2)=4$). d) Đúng ($f(1)=f(4)=5$)."
+                    },
+                    {
+                        q: "Câu 4: Một vật chuyển động theo quy luật $s(t) = -\\dfrac{1}{3}t^3 + 3t^2 + 5t$ ($t$ tính bằng giây, $s$ tính bằng mét):",
+                        items: [
+                            { text: "a) Vận tốc tức thời của vật tại thời điểm $t$ là $v(t) = -t^2 + 6t + 5$.", ans: true },
+                            { text: "b) Tại thời điểm $t = 0$, vận tốc của vật bằng $0\\text{ m/s}$.", ans: false },
+                            { text: "c) Vận tốc lớn nhất của vật đạt được tại thời điểm $t = 3\\text{ s}$.", ans: true },
+                            { text: "d) Vận tốc lớn nhất của vật bằng $14\\text{ m/s}$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Sai vì $v(0) = 5\\text{ m/s}$. c) Đúng vì $v'(t) = -2t + 6 = 0 \\Leftrightarrow t = 3$. d) Đúng vì $v(3) = -9 + 18 + 5 = 14\\text{ m/s}$."
+                    }
+                ],
+                phan3: [
+                    { q: "Câu 1: Tìm giá trị nhỏ nhất của hàm số $f(x) = x + \\dfrac{9}{x}$ trên khoảng $(0; +\\infty)$.", ans: "6", exp: "$f'(x) = 1 - \\dfrac{9}{x^2} = 0 \\Leftrightarrow x = 3 \\Rightarrow f(3) = 6$." },
+                    { q: "Câu 2: Hàm số $y = x^3 - 3x^2 - 9x + 1$ đạt cực đại tại điểm $x_0$ bằng bao nhiêu?", ans: "-1", exp: "$y' = 3x^2 - 6x - 9 = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$. Qua $x = -1$, $y'$ đổi dấu từ $+$ sang $-$." },
+                    { q: "Câu 3: Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \\dfrac{x + 1}{x^2 - 4}$ là bao nhiêu?", ans: "3", exp: "Có 2 TCĐ ($x = 2, x = -2$) và 1 TCN ($y = 0$), tổng cộng 3 tiệm cận." },
+                    { q: "Câu 4: Giá trị lớn nhất của hàm số $y = -x^4 + 4x^2 + 1$ trên đoạn $[-1; 2]$ bằng bao nhiêu?", ans: "5", exp: "$y' = -4x^3 + 8x = 0 \\Leftrightarrow x \\in \\{0; \\pm\\sqrt{2}\\}$. $y(\\sqrt{2}) = -4 + 8 + 1 = 5$." },
+                    { q: "Câu 5: Cho hàm số $y = \\dfrac{x^2 + 2x + 5}{x + 1}$ có đường tiệm cận xiên $y = ax + b$. Tính giá trị biểu thức $T = a + b$.", ans: "2", exp: "$y = x + 1 + \\dfrac{4}{x+1} \\Rightarrow a = 1, b = 1 \\Rightarrow T = 2$." },
+                    { q: "Câu 6: Một tấm bìa hình vuông cạnh $12\\text{ cm}$ cắt bỏ 4 góc 4 hình vuông cạnh $x$ ($0 < x < 6$) để gập thành hộp không nắp. Tìm $x$ (cm) để thể tích hộp lớn nhất.", ans: "2", exp: "$V(x) = x(12 - 2x)^2$, $V'(x) = 0 \\Leftrightarrow x = 2\\text{ cm}$." }
+                ]
+            },
+            {
+                id: 2,
+                tenNgan: "Đề Cuối kì 1",
+                tieuDe: "Đề Kiểm Tra Cuối Học Kì I - Toán 12",
+                moTa: "Nội dung: Khảo sát hàm số, Vectơ & Hệ toạ độ Oxyz, Mẫu số liệu ghép nhóm • Thời gian: 90 phút",
+                thoiGianPhut: 90,
+                phan1: [
+                    { q: "Câu 1: Đồ thị hàm số $y = \\dfrac{x^2 + x - 2}{x - 1}$ có đường tiệm cận xiên là:", opts: ["$y = x + 2$", "$y = x + 1$", "$y = x - 2$", "$y = 2x + 1$"], ans: 0, exp: "Chia đa thức được $y = x + 2$ ($x \\ne 1$), tiệm cận xiên là $y = x + 2$." },
+                    { q: "Câu 2: Trong không gian $Oxyz$, cho $\\vec{a} = (1; -2; 3)$ và $\\vec{b} = (2; 1; -1)$. Toạ độ vectơ $2\\vec{a} - \\vec{b}$ là:", opts: ["$(0; -5; 7)$", "$(4; -3; 5)$", "$(0; -3; 7)$", "$(-1; -5; 7)$"], ans: 0, exp: "$2(1; -2; 3) - (2; 1; -1) = (0; -5; 7)$." },
+                    { q: "Câu 3: Trong không gian $Oxyz$, cho $A(2; 0; -1)$ và $B(0; 4; 3)$. Độ dài đoạn thẳng $AB$ bằng:", opts: ["$6$", "$36$", "$2\\sqrt{6}$", "$4$"], ans: 0, exp: "$AB = \\sqrt{(-2)^2 + 4^2 + 4^2} = 6$." },
+                    { q: "Câu 4: Một mẫu số liệu ghép nhóm có tứ phân vị $Q_1 = 12$ và $Q_3 = 25$. Khoảng tứ phân vị $\\Delta_Q$ bằng:", opts: ["$13$", "$37$", "$6,5$", "$18,5$"], ans: 0, exp: "$\\Delta_Q = Q_3 - Q_1 = 25 - 12 = 13$." },
+                    { q: "Câu 5: Cho hình hộp $ABCD.A'B'C'D'$. Vectơ $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$ bằng:", opts: ["$\\overrightarrow{AC'}$", "$\\overrightarrow{CA'}$", "$\\overrightarrow{BD'}$", "$\\overrightarrow{AC}$"], ans: 0, exp: "Theo quy tắc hình hộp, tổng 3 vectơ xuất phát từ 1 đỉnh bằng vectơ đường chéo $\\overrightarrow{AC'}$." },
+                    { q: "Câu 6: Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(3; -2; 5)$ lên mặt phẳng $(Oxy)$ là:", opts: ["$(3; -2; 0)$", "$(0; 0; 5)$", "$(3; 0; 5)$", "$(0; -2; 5)$"], ans: 0, exp: "Chiếu lên $(Oxy)$ thì giữ nguyên $x, y$ và cho $z = 0$." },
+                    { q: "Câu 7: Cho $\\vec{u} = (1; 2; -2)$ và $\\vec{v} = (2; -1; 0)$. Tích vô hướng $\\vec{u} \\cdot \\vec{v}$ bằng:", opts: ["$0$", "$4$", "$-4$", "$2$"], ans: 0, exp: "$\\vec{u}\\cdot\\vec{v} = 1\\cdot 2 + 2\\cdot(-1) + (-2)\\cdot 0 = 0$." },
+                    { q: "Câu 8: Mẫu số liệu ghép nhóm có nhóm đầu tiên $[10; 20)$ và nhóm cuối cùng $[60; 70)$ (đều có tần số khác 0). Khoảng biến thiên $R$ là:", opts: ["$60$", "$50$", "$70$", "$10$"], ans: 0, exp: "$R = 70 - 10 = 60$." },
+                    { q: "Câu 9: Nếu phương sai của một mẫu số liệu ghép nhóm bằng $25$ thì độ lệch chuẩn bằng:", opts: ["$5$", "$625$", "$12,5$", "$\\sqrt{5}$"], ans: 0, exp: "$s = \\sqrt{s^2} = \\sqrt{25} = 5$." },
+                    { q: "Câu 10: Trọng tâm $G$ của tam giác $ABC$ với $A(1; 2; 3)$, $B(2; -1; 0)$, $C(0; 2; 3)$ có toạ độ là:", opts: ["$(1; 1; 2)$", "$(3; 3; 6)$", "$(1; 2; 1)$", "$(2; 1; 2)$"], ans: 0, exp: "$G\\left(\\dfrac{1+2+0}{3}; \\dfrac{2-1+2}{3}; \\dfrac{3+0+3}{3}\\right) = (1; 1; 2)$." },
+                    { q: "Câu 11: Hàm số $y = x^3 - 3x^2 + 4$ nghịch biến trên khoảng nào?", opts: ["$(0; 2)$", "$(-\\infty; 0)$", "$(2; +\\infty)$", "$(0; 4)$"], ans: 0, exp: "$y' = 3x^2 - 6x < 0 \\Leftrightarrow 0 < x < 2$." },
+                    { q: "Câu 12: Độ dài của vectơ $\\vec{a} = 3\\vec{i} - 4\\vec{k}$ bằng:", opts: ["$5$", "$7$", "$1$", "$25$"], ans: 0, exp: "$|\\vec{a}| = \\sqrt{3^2 + 0^2 + (-4)^2} = 5$." }
+                ],
+                phan2: [
+                    {
+                        q: "Câu 1: Trong không gian $Oxyz$, cho ba điểm $A(1; 0; 2)$, $B(3; 2; 0)$, $C(2; -1; 4)$:",
+                        items: [
+                            { text: "a) Toạ độ vectơ $\\overrightarrow{AB} = (2; 2; -2)$.", ans: true },
+                            { text: "b) Trung điểm của đoạn thẳng $AB$ là $I(2; 1; 1)$.", ans: true },
+                            { text: "c) Độ dài đoạn thẳng $AB$ bằng $2\\sqrt{2}$.", ans: false },
+                            { text: "d) Điểm $D$ để $ABCD$ là hình bình hành có toạ độ $D(0; -3; 6)$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Đúng. c) Sai vì $AB = \\sqrt{4+4+4} = 2\\sqrt{3}$. d) Đúng vì $\\overrightarrow{AD} = \\overrightarrow{BC} = (-1; -3; 4) \\Rightarrow D(0; -3; 6)$."
+                    },
+                    {
+                        q: "Câu 2: Cho hàm số $y = \\dfrac{x^2 - 2x + 2}{x - 1}$ có đồ thị $(C)$:",
+                        items: [
+                            { text: "a) Tập xác định của hàm số là $\\mathcal{D} = \\mathbb{R} \\setminus \\{1\\}$.", ans: true },
+                            { text: "b) Đạo hàm $y' = \\dfrac{x^2 - 2x}{(x - 1)^2}$.", ans: true },
+                            { text: "c) Hàm số có hai điểm cực trị là $x = 0$ và $x = 2$.", ans: true },
+                            { text: "d) Tiệm cận xiên của $(C)$ là đường thẳng $y = x + 1$.", ans: false }
+                        ],
+                        exp: "a) Đúng. b) Đúng. c) Đúng. d) Sai vì $y = x - 1 + \\dfrac{1}{x-1}$ nên tiệm cận xiên là $y = x - 1$."
+                    },
+                    {
+                        q: "Câu 3: Thống kê thời gian tự học (phút) mỗi ngày của 40 học sinh lớp 12A cho kết quả: $[30; 40)$ có 6 em; $[40; 50)$ có 14 em; $[50; 60)$ có 12 em; $[60; 70)$ có 8 em:",
+                        items: [
+                            { text: "a) Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 40$.", ans: true },
+                            { text: "b) Nhóm chứa tứ phân vị thứ nhất $Q_1$ là $[40; 50)$.", ans: true },
+                            { text: "c) Giá trị đại diện của nhóm $[50; 60)$ là $55$.", ans: true },
+                            { text: "d) Số trung bình của mẫu số liệu ghép nhóm bằng $52$.", ans: false }
+                        ],
+                        exp: "a) Đúng ($70-30=40$). b) Đúng ($n/4 = 10$, $6 < 10 \\le 20$). c) Đúng. d) Sai vì $\\bar{x} = \\dfrac{6\\cdot 35 + 14\\cdot 45 + 12\\cdot 55 + 8\\cdot 65}{40} = 50,5$."
+                    },
+                    {
+                        q: "Câu 4: Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$:",
+                        items: [
+                            { text: "a) $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.", ans: true },
+                            { text: "b) Góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{A'C'}$ bằng $45^\\circ$.", ans: true },
+                            { text: "c) Tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{DD'} = a^2$.", ans: false },
+                            { text: "d) Độ dài vectơ $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$ bằng $a\\sqrt{3}$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Đúng. c) Sai vì $\\overrightarrow{AB} \\perp \\overrightarrow{DD'}$ nên tích vô hướng bằng $0$. d) Đúng ($AC' = a\\sqrt{3}$)."
+                    }
+                ],
+                phan3: [
+                    { q: "Câu 1: Trong không gian $Oxyz$, cho $\\vec{u} = (2; m; -1)$ và $\\vec{v} = (3; 2; 4)$. Tìm $m$ để $\\vec{u} \\perp \\vec{v}$.", ans: "-1", exp: "$2\\cdot 3 + 2m - 4 = 0 \\Leftrightarrow 2m = -2 \\Leftrightarrow m = -1$." },
+                    { q: "Câu 2: Trong không gian $Oxyz$, cho $A(1; 2; -3)$ và $B(5; -2; 1)$. Tính độ dài đoạn thẳng $AB$ (làm tròn đến hàng phần mười).", ans: "6.9", exp: "$AB = \\sqrt{4^2 + (-4)^2 + 4^2} = \\sqrt{48} = 4\\sqrt{3} \\approx 6,9$." },
+                    { q: "Câu 3: Cho $\\vec{u} = (1; 1; 0)$ và $\\vec{v} = (0; 1; 1)$. Góc giữa hai vectơ $\\vec{u}$ và $\\vec{v}$ bằng bao nhiêu độ?", ans: "60", exp: "$\\cos(\\vec{u}, \\vec{v}) = \\dfrac{1}{\\sqrt{2}\\cdot\\sqrt{2}} = \\dfrac{1}{2} \\Rightarrow 60^\\circ$." },
+                    { q: "Câu 4: Giá trị cực đại của hàm số $y = x^3 - 3x + 5$ bằng bao nhiêu?", ans: "7", exp: "$y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. $y_{\\text{CĐ}} = y(-1) = 7$." },
+                    { q: "Câu 5: Cho mẫu số liệu ghép nhóm có phương sai $s^2 = 2,56$. Tính độ lệch chuẩn $s$ của mẫu số liệu đó.", ans: "1.6", exp: "$s = \\sqrt{2,56} = 1,6$." },
+                    { q: "Câu 6: Trong không gian $Oxyz$, điểm $M(a; b; c)$ là trọng tâm tam giác $ABC$ với $A(2; 1; 0)$, $B(1; 4; -2)$, $C(0; 1; 5)$. Tính $a + b + c$.", ans: "4", exp: "$M(1; 2; 1) \\Rightarrow a + b + c = 1 + 2 + 1 = 4$." }
+                ]
+            },
+            {
+                id: 3,
+                tenNgan: "Đề Giữa kì 2",
+                tieuDe: "Đề Kiểm Tra Giữa Học Kì II - Toán 12",
+                moTa: "Nội dung: Nguyên hàm, Tích phân và Ứng dụng hình học của tích phân • Thời gian: 90 phút",
+                thoiGianPhut: 90,
+                phan1: [
+                    { q: "Câu 1: Họ tất cả các nguyên hàm của hàm số $f(x) = 3x^2 + \\cos x$ là:", opts: ["$x^3 + \\sin x + C$", "$x^3 - \\sin x + C$", "$6x - \\sin x + C$", "$3x^3 + \\sin x + C$"], ans: 0, exp: "$\\int (3x^2 + \\cos x)\\,dx = x^3 + \\sin x + C$." },
+                    { q: "Câu 2: Tích phân $I = \\int_0^1 e^{2x}\\,dx$ có giá trị bằng:", opts: ["$\\dfrac{e^2 - 1}{2}$", "$e^2 - 1$", "$\\dfrac{e^2}{2}$", "$2(e^2 - 1)$"], ans: 0, exp: "$I = \\left.\\dfrac{1}{2}e^{2x}\\right|_0^1 = \\dfrac{e^2 - 1}{2}$." },
+                    { q: "Câu 3: Diện tích hình phẳng giới hạn bởi đồ thị $y = x^2$, trục hoành và hai đường thẳng $x = 0, x = 3$ là:", opts: ["$9$", "$3$", "$27$", "$\\dfrac{9}{2}$"], ans: 0, exp: "$S = \\int_0^3 x^2\\,dx = \\left.\\dfrac{x^3}{3}\\right|_0^3 = 9$." },
+                    { q: "Câu 4: Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi $y = \\sqrt{x}, y = 0, x = 1, x = 4$ quanh trục $Ox$ bằng:", opts: ["$\\dfrac{15\\pi}{2}$", "$\\dfrac{15}{2}$", "$8\\pi$", "$\\dfrac{14\\pi}{3}$"], ans: 0, exp: "$V = \\pi \\int_1^4 x\\,dx = \\dfrac{15\\pi}{2}$." },
+                    { q: "Câu 5: Nguyên hàm của hàm số $f(x) = \\dfrac{1}{x}$ trên khoảng $(0; +\\infty)$ là:", opts: ["$\\ln x + C$", "$-\\dfrac{1}{x^2} + C$", "$\\ln(-x) + C$", "$e^x + C$"], ans: 0, exp: "$\\int \\dfrac{1}{x}\\,dx = \\ln x + C$ với $x > 0$." },
+                    { q: "Câu 6: Nếu $\\int_0^2 f(x)\\,dx = 3$ và $\\int_2^5 f(x)\\,dx = -1$ thì $\\int_0^5 f(x)\\,dx$ bằng:", opts: ["$2$", "$4$", "$-4$", "$-3$"], ans: 0, exp: "$\\int_0^5 f(x)\\,dx = 3 + (-1) = 2$." },
+                    { q: "Câu 7: Họ nguyên hàm của hàm số $f(x) = 2^x$ là:", opts: ["$\\dfrac{2^x}{\\ln 2} + C$", "$2^x \\ln 2 + C$", "$x \\cdot 2^{x-1} + C$", "$2^x + C$"], ans: 0, exp: "$\\int a^x\\,dx = \\dfrac{a^x}{\\ln a} + C$." },
+                    { q: "Câu 8: Tích phân $\\int_0^{\\frac{\\pi}{2}} \\sin x\\,dx$ bằng:", opts: ["$1$", "$0$", "$-1$", "$\\dfrac{\\pi}{2}$"], ans: 0, exp: "$\\left.-\\cos x\\right|_0^{\\pi/2} = 0 - (-1) = 1$." },
+                    { q: "Câu 9: Diện tích hình phẳng giới hạn bởi hai đường $y = x^2$ và $y = x$ bằng:", opts: ["$\\dfrac{1}{6}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{2}$", "$1$"], ans: 0, exp: "Giao điểm $x = 0, x = 1$. $S = \\int_0^1 (x - x^2)\\,dx = \\dfrac{1}{2} - \\dfrac{1}{3} = \\dfrac{1}{6}$." },
+                    { q: "Câu 10: Cho $F(x)$ là một nguyên hàm của $f(x) = 2x + 1$ thỏa mãn $F(0) = 3$. Giá trị $F(2)$ bằng:", opts: ["$9$", "$6$", "$7$", "$5$"], ans: 0, exp: "$F(x) = x^2 + x + 3 \\Rightarrow F(2) = 4 + 2 + 3 = 9$." },
+                    { q: "Câu 11: Tích phân $\\int_1^3 \\dfrac{2}{x}\\,dx$ bằng:", opts: ["$2\\ln 3$", "$\\ln 3$", "$\\ln 6$", "$2\\ln 2$"], ans: 0, exp: "$\\left.2\\ln|x|\\right|_1^3 = 2\\ln 3$." },
+                    { q: "Câu 12: Nếu $\\int_1^4 f(x)\\,dx = 6$ thì $\\int_1^4 [3f(x) - 2]\\,dx$ bằng:", opts: ["$12$", "$16$", "$18$", "$10$"], ans: 0, exp: "$3\\cdot 6 - 2(4 - 1) = 18 - 6 = 12$." }
+                ],
+                phan2: [
+                    {
+                        q: "Câu 1: Cho hàm số $f(x) = 3x^2 - 4x + 1$:",
+                        items: [
+                            { text: "a) $F(x) = x^3 - 2x^2 + x$ là một nguyên hàm của $f(x)$.", ans: true },
+                            { text: "b) $\\int_0^1 f(x)\\,dx = 0$.", ans: true },
+                            { text: "c) Nguyên hàm $G(x)$ của $f(x)$ thỏa mãn $G(1) = 5$ có $G(0) = 5$.", ans: true },
+                            { text: "d) $\\int (f(x) + 2)\\,dx = x^3 - 2x^2 + 3x$.", ans: false }
+                        ],
+                        exp: "a) Đúng. b) Đúng ($F(1) - F(0) = 0$). c) Đúng ($G(x) = x^3 - 2x^2 + x + 5$). d) Sai vì thiếu hằng số $+ C$."
+                    },
+                    {
+                        q: "Câu 2: Cho hình phẳng $(H)$ giới hạn bởi đồ thị hàm số $y = 4 - x^2$ và trục hoành $Ox$:",
+                        items: [
+                            { text: "a) Đồ thị hàm số cắt trục hoành tại hai điểm $x = -2$ và $x = 2$.", ans: true },
+                            { text: "b) Diện tích hình phẳng $(H)$ được tính bởi $S = \\int_{-2}^2 (4 - x^2)\\,dx$.", ans: true },
+                            { text: "c) Diện tích hình phẳng $(H)$ bằng $\\dfrac{16}{3}$.", ans: false },
+                            { text: "d) Thể tích khối tròn xoay khi quay $(H)$ quanh $Ox$ bằng $\\dfrac{512\\pi}{15}$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Đúng. c) Sai vì $S = \\dfrac{32}{3}$. d) Đúng."
+                    },
+                    {
+                        q: "Câu 3: Cho $\\int_0^3 f(x)\\,dx = 6$ và $\\int_0^3 g(x)\\,dx = -3$:",
+                        items: [
+                            { text: "a) $\\int_0^3 [f(x) + g(x)]\\,dx = 3$.", ans: true },
+                            { text: "b) $\\int_0^3 [2f(x) - g(x)]\\,dx = 15$.", ans: true },
+                            { text: "c) $\\int_3^0 f(x)\\,dx = 6$.", ans: false },
+                            { text: "d) $\\int_0^3 [f(x) + 1]\\,dx = 9$.", ans: true }
+                        ],
+                        exp: "a) Đúng ($6 - 3 = 3$). b) Đúng ($12 + 3 = 15$). c) Sai vì đổi cận phải đổi dấu ($= -6$). d) Đúng ($6 + 3 = 9$)."
+                    },
+                    {
+                        q: "Câu 4: Một vật chuyển động với vận tốc $v(t) = 2t + 4\\text{ (m/s)}$ ($t$ tính bằng giây):",
+                        items: [
+                            { text: "a) Quãng đường vật đi được từ $t = 0$ đến $t = 3$ là $S = \\int_0^3 (2t + 4)\\,dt$.", ans: true },
+                            { text: "b) Trong 3 giây đầu tiên, vật đi được quãng đường $21\\text{ m}$.", ans: true },
+                            { text: "c) Gia tốc của vật là $a(t) = 4\\text{ m/s}^2$.", ans: false },
+                            { text: "d) Quãng đường vật đi được trong giây thứ 3 (từ $t = 2$ đến $t = 3$) là $9\\text{ m}$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Đúng ($[t^2 + 4t]_0^3 = 21$). c) Sai vì $a(t) = v'(t) = 2\\text{ m/s}^2$. d) Đúng ($21 - 12 = 9\\text{ m}$)."
+                    }
+                ],
+                phan3: [
+                    { q: "Câu 1: Biết $\\int_1^2 f(x)\\,dx = 5$ và $\\int_1^2 g(x)\\,dx = -2$. Tính $I = \\int_1^2 [2f(x) - 3g(x)]\\,dx$.", ans: "16", exp: "$I = 2(5) - 3(-2) = 16$." },
+                    { q: "Câu 2: Tính giá trị tích phân $I = \\int_0^2 (3x^2 + 1)\\,dx$.", ans: "10", exp: "$I = \\left.(x^3 + x)\\right|_0^2 = 8 + 2 = 10$." },
+                    { q: "Câu 3: Cho $F(x)$ là nguyên hàm của $f(x) = 4x^3 - 2x$ thỏa mãn $F(1) = 3$. Tính $F(2)$.", ans: "15", exp: "$F(x) = x^4 - x^2 + 3 \\Rightarrow F(2) = 16 - 4 + 3 = 15$." },
+                    { q: "Câu 4: Diện tích hình phẳng giới hạn bởi $y = x^3$, $y = 0$, $x = 0$, $x = 2$ bằng bao nhiêu?", ans: "4", exp: "$S = \\int_0^2 x^3\\,dx = \\left.\\dfrac{x^4}{4}\\right|_0^2 = 4$." },
+                    { q: "Câu 5: Một ô tô đang chạy với vận tốc $18\\text{ m/s}$ thì hãm phanh và chuyển động với vận tốc $v(t) = 18 - 6t\\text{ (m/s)}$. Tính quãng đường ô tô đi được từ lúc hãm phanh đến khi dừng hẳn (mét).", ans: "27", exp: "Dừng hẳn khi $t = 3\\text{ s}$. $s = \\int_0^3 (18 - 6t)\\,dt = 54 - 27 = 27\\text{ m}$." },
+                    { q: "Câu 6: Biết $\\int_1^e \\dfrac{3 + \\ln x}{x}\\,dx = \\dfrac{a}{b}$ (phân số tối giản). Tính $a + b$.", ans: "9", exp: "Đặt $u = \\ln x \\Rightarrow \\int_0^1 (3 + u)\\,du = \\dfrac{7}{2} \\Rightarrow a + b = 9$." }
+                ]
+            },
+            {
+                id: 4,
+                tenNgan: "Đề Cuối kì 2",
+                tieuDe: "Đề Kiểm Tra Cuối Học Kì II - Toán 12",
+                moTa: "Nội dung: Mặt phẳng, Đường thẳng, Mặt cầu Oxyz & Xác suất có điều kiện • Thời gian: 90 phút",
+                thoiGianPhut: 90,
+                phan1: [
+                    { q: "Câu 1: Trong không gian $Oxyz$, một vectơ pháp tuyến của mặt phẳng $(P): 2x - y + 3z - 5 = 0$ là:", opts: ["$\\vec{n} = (2; -1; 3)$", "$\\vec{n} = (2; 1; 3)$", "$\\vec{n} = (2; -1; -5)$", "$\\vec{n} = (-1; 3; -5)$"], ans: 0, exp: "Hệ số của $x, y, z$ là $(2; -1; 3)$." },
+                    { q: "Câu 2: Mặt cầu $(S): (x - 1)^2 + (y + 2)^2 + z^2 = 9$ có tâm $I$ và bán kính $R$ là:", opts: ["$I(1; -2; 0), R = 3$", "$I(-1; 2; 0), R = 3$", "$I(1; -2; 0), R = 9$", "$I(-1; 2; 0), R = 9$"], ans: 0, exp: "Tâm $I(1; -2; 0)$, bán kính $R = \\sqrt{9} = 3$." },
+                    { q: "Câu 3: Đường thẳng $d: \\dfrac{x - 1}{2} = \\dfrac{y + 1}{-1} = \\dfrac{z - 3}{4}$ đi qua điểm nào dưới đây?", opts: ["$M(1; -1; 3)$", "$N(-1; 1; -3)$", "$P(2; -1; 4)$", "$Q(1; 1; 3)$"], ans: 0, exp: "Thay $M(1; -1; 3)$ vào phương trình của $d$ thấy thỏa mãn." },
+                    { q: "Câu 4: Cho hai biến cố $A, B$ có $P(B) = 0,4$ và $P(AB) = 0,12$. Xác suất có điều kiện $P(A|B)$ bằng:", opts: ["$0,3$", "$0,48$", "$0,048$", "$0,28$"], ans: 0, exp: "$P(A|B) = \\dfrac{P(AB)}{P(B)} = \\dfrac{0,12}{0,4} = 0,3$." },
+                    { q: "Câu 5: Vectơ chỉ phương của đường thẳng $d: \\begin{cases} x = 1 + 3t \\\\ y = 2 - t \\\\ z = 4t \\end{cases}$ là:", opts: ["$\\vec{u} = (3; -1; 4)$", "$\\vec{u} = (1; 2; 0)$", "$\\vec{u} = (3; 1; 4)$", "$\\vec{u} = (1; 2; 4)$"], ans: 0, exp: "Hệ số của tham số $t$ là $(3; -1; 4)$." },
+                    { q: "Câu 6: Mặt phẳng đi qua $M(1; 2; 3)$ và vuông góc với trục $Ox$ có phương trình là:", opts: ["$x - 1 = 0$", "$y - 2 = 0$", "$z - 3 = 0$", "$x + y + z - 6 = 0$"], ans: 0, exp: "VTPT là $\\vec{i} = (1; 0; 0) \\Rightarrow 1(x - 1) = 0 \\Leftrightarrow x - 1 = 0$." },
+                    { q: "Câu 7: Khoảng cách từ gốc toạ độ $O(0; 0; 0)$ đến mặt phẳng $(P): 2x + 2y - z + 6 = 0$ bằng:", opts: ["$2$", "$6$", "$3$", "$1$"], ans: 0, exp: "$d(O, (P)) = \\dfrac{|6|}{\\sqrt{4 + 4 + 1}} = \\dfrac{6}{3} = 2$." },
+                    { q: "Câu 8: Hai mặt phẳng $(P): x - 2y + z - 1 = 0$ và $(Q): 2x + y - 3 = 0$ có vị trí tương đối là:", opts: ["Vuông góc", "Song song", "Trùng nhau", "Cắt nhau nhưng không vuông góc"], ans: 0, exp: "$\\vec{n}_P \\cdot \\vec{n}_Q = 1\\cdot 2 + (-2)\\cdot 1 + 1\\cdot 0 = 0 \\Rightarrow (P) \\perp (Q)$." },
+                    { q: "Câu 9: Cho $P(A) = 0,5$, $P(B|A) = 0,4$. Xác suất của biến cố giao $P(AB)$ bằng:", opts: ["$0,2$", "$0,9$", "$0,1$", "$0,8$"], ans: 0, exp: "$P(AB) = P(A)\\cdot P(B|A) = 0,5 \\cdot 0,4 = 0,2$." },
+                    { q: "Câu 10: Phương trình mặt cầu tâm $I(0; 0; 0)$ và đi qua điểm $A(1; 2; 2)$ là:", opts: ["$x^2 + y^2 + z^2 = 9$", "$x^2 + y^2 + z^2 = 3$", "$x^2 + y^2 + z^2 = 5$", "$x^2 + y^2 + z^2 = 25$"], ans: 0, exp: "$R^2 = IA^2 = 1^2 + 2^2 + 2^2 = 9$." },
+                    { q: "Câu 11: Góc giữa hai đường thẳng có vectơ chỉ phương $\\vec{u}_1 = (1; 0; 0)$ và $\\vec{u}_2 = (0; 1; 0)$ bằng:", opts: ["$90^\\circ$", "$0^\\circ$", "$45^\\circ$", "$60^\\circ$"], ans: 0, exp: "$\\vec{u}_1 \\cdot \\vec{u}_2 = 0$ nên hai đường thẳng vuông góc ($90^\\circ$)." },
+                    { q: "Câu 12: Cho $P(B) = 0,6$, $P(A|B) = 0,5$, $P(\\bar{B}) = 0,4$, $P(A|\\bar{B}) = 0,25$. Theo công thức xác suất toàn phần, $P(A)$ bằng:", opts: ["$0,4$", "$0,75$", "$0,35$", "$0,5$"], ans: 0, exp: "$P(A) = 0,6\\cdot 0,5 + 0,4\\cdot 0,25 = 0,3 + 0,1 = 0,4$." }
+                ],
+                phan2: [
+                    {
+                        q: "Câu 1: Trong không gian $Oxyz$, cho mặt phẳng $(P): x + 2y - 2z + 3 = 0$ và điểm $A(2; 1; -1)$:",
+                        items: [
+                            { text: "a) Vectơ $\\vec{n} = (1; 2; -2)$ là một vectơ pháp tuyến của $(P)$.", ans: true },
+                            { text: "b) Điểm $A(2; 1; -1)$ thuộc mặt phẳng $(P)$.", ans: false },
+                            { text: "c) Khoảng cách từ $A$ đến $(P)$ bằng $3$.", ans: true },
+                            { text: "d) Mặt phẳng qua $A$ và song song với $(P)$ có phương trình $x + 2y - 2z - 6 = 0$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Sai ($2 + 2 + 2 + 3 = 9 \\ne 0$). c) Đúng ($d = 9/3 = 3$). d) Đúng."
+                    },
+                    {
+                        q: "Câu 2: Trong không gian $Oxyz$, cho đường thẳng $d: \\dfrac{x - 2}{1} = \\dfrac{y + 1}{2} = \\dfrac{z}{-2}$:",
+                        items: [
+                            { text: "a) Đường thẳng $d$ đi qua điểm $M(2; -1; 0)$.", ans: true },
+                            { text: "b) Một vectơ chỉ phương của $d$ là $\\vec{u} = (1; 2; -2)$.", ans: true },
+                            { text: "c) Đường thẳng $d$ song song với mặt phẳng $(P): x + 2y - 2z + 5 = 0$.", ans: false },
+                            { text: "d) Giao điểm của $d$ với mặt phẳng $(Oxy)$ là $M(2; -1; 0)$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Đúng. c) Sai vì $\\vec{u} = \\vec{n}_P$ nên $d \\perp (P)$. d) Đúng (tại $z = 0$)."
+                    },
+                    {
+                        q: "Câu 3: Trong không gian $Oxyz$, cho mặt cầu $(S): x^2 + y^2 + z^2 - 2x + 4y - 6z - 2 = 0$:",
+                        items: [
+                            { text: "a) Tâm của mặt cầu $(S)$ là $I(1; -2; 3)$.", ans: true },
+                            { text: "b) Bán kính của mặt cầu $(S)$ bằng $4$.", ans: true },
+                            { text: "c) Điểm $O(0; 0; 0)$ nằm bên ngoài mặt cầu $(S)$.", ans: false },
+                            { text: "d) Mặt phẳng $(P): 2x + 2y - z + 17 = 0$ tiếp xúc với mặt cầu $(S)$.", ans: true }
+                        ],
+                        exp: "a) Đúng. b) Đúng ($R = \\sqrt{1+4+9+2} = 4$). c) Sai ($IO = \\sqrt{14} < 4$ nên $O$ nằm trong). d) Đúng ($d(I, (P)) = 12/3 = 4 = R$)."
+                    },
+                    {
+                        q: "Câu 4: Một lớp học có 60% học sinh nữ và 40% học sinh nam. Tỉ lệ học sinh giỏi Toán ở nữ là 30%, ở nam là 20%. Chọn ngẫu nhiên 1 học sinh của lớp:",
+                        items: [
+                            { text: "a) Xác suất chọn được học sinh nữ là $0,6$.", ans: true },
+                            { text: "b) Xác suất chọn được học sinh nữ giỏi Toán là $0,18$.", ans: true },
+                            { text: "c) Xác suất chọn được học sinh giỏi Toán của lớp là $0,26$.", ans: true },
+                            { text: "d) Biết học sinh được chọn giỏi Toán, xác suất đó là nam lớn hơn $0,4$.", ans: false }
+                        ],
+                        exp: "a) Đúng. b) Đúng ($0,6 \\cdot 0,3 = 0,18$). c) Đúng ($0,18 + 0,4\\cdot 0,2 = 0,26$). d) Sai ($P(\\text{Nam}|\\text{Giỏi}) = 0,08 / 0,26 \\approx 0,308 < 0,4$)."
+                    }
+                ],
+                phan3: [
+                    { q: "Câu 1: Trong không gian $Oxyz$, tính khoảng cách từ điểm $M(1; 2; -1)$ đến mặt phẳng $(P): 2x - 2y + z + 6 = 0$.", ans: "1", exp: "$d = \\dfrac{|2 - 4 - 1 + 6|}{3} = 1$." },
+                    { q: "Câu 2: Trong không gian $Oxyz$, mặt cầu tâm $I(1; 2; -2)$ đi qua $M(4; 6; -2)$ có bán kính bằng bao nhiêu?", ans: "5", exp: "$R = IM = \\sqrt{3^2 + 4^2 + 0^2} = 5$." },
+                    { q: "Câu 3: Cho $P(B) = 0,5$ và $P(AB) = 0,35$. Tính xác suất có điều kiện $P(A|B)$.", ans: "0.7", exp: "$P(A|B) = \\dfrac{0,35}{0,5} = 0,7$." },
+                    { q: "Câu 4: Trong không gian $Oxyz$, mặt phẳng $(P): 2x + by + cz - 4 = 0$ song song với $(Q): x - 3y + 2z + 1 = 0$. Tính $b + c$.", ans: "-2", exp: "$b = -6, c = 4 \\Rightarrow b + c = -2$." },
+                    { q: "Câu 5: Góc giữa hai mặt phẳng $(P): x + y - 1 = 0$ và $(Q): y + z + 2 = 0$ bằng bao nhiêu độ?", ans: "60", exp: "$\\cos\\varphi = \\dfrac{1}{\\sqrt{2}\\cdot\\sqrt{2}} = \\dfrac{1}{2} \\Rightarrow 60^\\circ$." },
+                    { q: "Câu 6: Một hộp có 5 bi trắng và 5 bi đen. Lấy ngẫu nhiên lần lượt 2 bi không hoàn lại. Tính xác suất bi thứ 2 màu trắng biết bi thứ nhất màu đen (làm tròn đến hàng phần trăm).", ans: "0.56", exp: "Còn 5 trắng, 4 đen $\\Rightarrow P = \\dfrac{5}{9} \\approx 0,56$." }
+                ]
+            },
+            {
+                id: 5,
+                tenNgan: "Đề Minh họa THPT QG",
+                tieuDe: "Đề Thi Minh Họa Tốt Nghiệp THPT Quốc Gia - Môn Toán",
+                moTa: "Chuẩn cấu trúc Bộ GD&ĐT (12 câu nhiều lựa chọn + 4 câu Đúng/Sai + 6 câu Trả lời ngắn) • Thời gian: 90 phút",
+                thoiGianPhut: 90,
+                phan1: [
+                    { q: "Câu 1: Cho hàm số $y = f(x)$ có $f'(x) > 0$ trên $(-\\infty; 1)$ và $(3; +\\infty)$, $f'(x) < 0$ trên $(1; 3)$. Số điểm cực trị của hàm số là:", opts: ["$2$", "$1$", "$3$", "$0$"], ans: 0, exp: "Đạo hàm đổi dấu 2 lần tại $x = 1$ và $x = 3$." },
+                    { q: "Câu 2: Nguyên hàm của hàm số $f(x) = \\dfrac{1}{x}$ trên khoảng $(0; +\\infty)$ là:", opts: ["$\\ln x + C$", "$-\\dfrac{1}{x^2} + C$", "$\\ln(-x) + C$", "$e^x + C$"], ans: 0, exp: "$\\int \\dfrac{1}{x}\\,dx = \\ln x + C$." },
+                    { q: "Câu 3: Trong không gian $Oxyz$, góc giữa hai mặt phẳng $(P): x + y - 2 = 0$ và $(Q): y + z - 3 = 0$ bằng:", opts: ["$60^\\circ$", "$30^\\circ$", "$45^\\circ$", "$90^\\circ$"], ans: 0, exp: "$\\cos\\varphi = \\dfrac{1}{2} \\Rightarrow \\varphi = 60^\\circ$." },
+                    { q: "Câu 4: Một hộp có $6$ bi xanh và $4$ bi đỏ. Lấy lần lượt $2$ bi không hoàn lại. Xác suất viên thứ hai là bi đỏ biết viên thứ nhất là bi xanh bằng:", opts: ["$\\dfrac{4}{9}$", "$\\dfrac{2}{5}$", "$\\dfrac{4}{15}$", "$\\dfrac{2}{3}$"], ans: 0, exp: "Còn 5 xanh, 4 đỏ nên xác suất là $\\dfrac{4}{9}$." },
+                    { q: "Câu 5: Tiệm cận ngang của đồ thị hàm số $y = \\dfrac{4x - 1}{2x + 3}$ là đường thẳng:", opts: ["$y = 2$", "$x = -\\dfrac{3}{2}$", "$y = -\\dfrac{1}{3}$", "$y = 4$"], ans: 0, exp: "$\\lim_{x \\to \\pm\\infty} y = \\dfrac{4}{2} = 2$." },
+                    { q: "Câu 6: Trong không gian $Oxyz$, cho $\\vec{a} = (2; -1; 2)$. Độ dài của vectơ $\\vec{a}$ bằng:", opts: ["$3$", "$9$", "$5$", "$1$"], ans: 0, exp: "$|\\vec{a}| = \\sqrt{4 + 1 + 4} = 3$." },
+                    { q: "Câu 7: Tích phân $\\int_0^1 (2x + 1)\\,dx$ có giá trị bằng:", opts: ["$2$", "$1$", "$3$", "$0$"], ans: 0, exp: "$\\left.(x^2 + x)\\right|_0^1 = 2$." },
+                    { q: "Câu 8: Trong không gian $Oxyz$, mặt phẳng $(P): 3x - 2y + z - 6 = 0$ đi qua điểm nào sau đây?", opts: ["$A(2; 0; 0)$", "$B(0; 3; 0)$", "$C(0; 0; -6)$", "$D(1; 1; 1)$"], ans: 0, exp: "Thay $A(2; 0; 0)$ vào $(P)$: $3(2) - 0 + 0 - 6 = 0$." },
+                    { q: "Câu 9: Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm có $Q_1 = 15,2$ và $Q_3 = 24,7$ bằng:", opts: ["$9,5$", "$39,9$", "$4,75$", "$19,95$"], ans: 0, exp: "$\\Delta_Q = 24,7 - 15,2 = 9,5$." },
+                    { q: "Câu 10: Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi $y = x$, $y = 0$, $x = 0$, $x = 2$ quanh trục $Ox$ là:", opts: ["$\\dfrac{8\\pi}{3}$", "$\\dfrac{8}{3}$", "$4\\pi$", "$2\\pi$"], ans: 0, exp: "$V = \\pi \\int_0^2 x^2\\,dx = \\dfrac{8\\pi}{3}$." },
+                    { q: "Câu 11: Trong không gian $Oxyz$, đường thẳng đi qua $M(1; 0; -2)$ và có VTCP $\\vec{u} = (2; -1; 3)$ có phương trình chính tắc là:", opts: ["$\\dfrac{x - 1}{2} = \\dfrac{y}{-1} = \\dfrac{z + 2}{3}$", "$\\dfrac{x + 1}{2} = \\dfrac{y}{-1} = \\dfrac{z - 2}{3}$", "$\\dfrac{x - 2}{1} = \\dfrac{y + 1}{0} = \\dfrac{z - 3}{-2}$", "$\\dfrac{x - 1}{2} = \\dfrac{y}{1} = \\dfrac{z + 2}{3}$"], ans: 0, exp: "Áp dụng công thức $\\dfrac{x-x_0}{a} = \\dfrac{y-y_0}{b} = \\dfrac{z-z_0}{c}$." },
+                    { q: "Câu 12: Giá trị nhỏ nhất của hàm số $y = x^3 - 3x + 4$ trên đoạn $[0; 2]$ là:", opts: ["$2$", "$4$", "$6$", "$0$"], ans: 0, exp: "$y' = 3x^2 - 3 = 0 \\Leftrightarrow x = 1 \\in [0; 2]$. $y(0)=4, y(1)=2, y(2)=6 \\Rightarrow \\min = 2$." }
+                ],
+                phan2: [
+                    {
+                        q: "Câu 1: Cho hàm số $f(x) = x^3 - 3x^2 + 4$:",
+                        items: [
+                            { text: "a) Hàm số đồng biến trên khoảng $(-\\infty; 0)$ và $(2; +\\infty)$.", ans: true },
+                            { text: "b) Giá trị cực đại của hàm số bằng $4$.", ans: true },
+                            { text: "c) Tâm đối xứng của đồ thị hàm số là điểm $I(1; 2)$.", ans: true },
+                            { text: "d) Phương trình $f(x) = 1$ có đúng hai nghiệm thực phân biệt.", ans: false }
+                        ],
+                        exp: "a) Đúng. b) Đúng ($f(0)=4$). c) Đúng ($f''(1)=0, f(1)=2$). d) Sai vì $y_{\\text{CT}} = 0 < 1 < 4 = y_{\\text{CĐ}}$ nên có 3 nghiệm phân biệt."
+                    },
+                    {
+                        q: "Câu 2: Một chất điểm chuyển động thẳng với vận tốc $v(t) = 3t^2 - 6t + 5\\text{ (m/s)}$ ($t \\ge 0$):",
+                        items: [
+                            { text: "a) Gia tốc của chất điểm tại thời điểm $t = 2\\text{ s}$ là $6\\text{ m/s}^2$.", ans: true },
+                            { text: "b) Vận tốc nhỏ nhất của chất điểm đạt được tại $t = 1\\text{ s}$.", ans: true },
+                            { text: "c) Quãng đường chất điểm đi được trong $2$ giây đầu tiên là $6\\text{ m}$.", ans: true },
+                            { text: "d) Quãng đường chất điểm đi được từ $t = 1\\text{ s}$ đến $t = 3\\text{ s}$ là $10\\text{ m}$.", ans: false }
+                        ],
+                        exp: "a) Đúng ($a(t)=6t-6 \\Rightarrow a(2)=6$). b) Đúng. c) Đúng ($[t^3-3t^2+5t]_0^2 = 6$). d) Sai ($S = 15 - 3 = 12\\text{ m}$)."
+                    },
+                    {
+                        q: "Câu 3: Trong không gian $Oxyz$, cho mặt cầu $(S): (x - 2)^2 + (y + 1)^2 + (z - 1)^2 = 9$ và mặt phẳng $(P): 2x + y - 2z + 5 = 0$:",
+                        items: [
+                            { text: "a) Tâm mặt cầu $(S)$ là $I(2; -1; 1)$ và bán kính $R = 3$.", ans: true },
+                            { text: "b) Khoảng cách từ tâm $I$ đến mặt phẳng $(P)$ bằng $2$.", ans: true },
+                            { text: "c) Mặt phẳng $(P)$ cắt mặt cầu $(S)$ theo giao tuyến là đường tròn có bán kính $r = \\sqrt{5}$.", ans: true },
+                            { text: "d) Đường thẳng qua $I$ và vuông góc với $(P)$ có VTCP $\\vec{u} = (2; -1; -2)$.", ans: false }
+                        ],
+                        exp: "a) Đúng. b) Đúng ($|4 - 1 - 2 + 5|/3 = 2$). c) Đúng ($r = \\sqrt{R^2 - d^2} = \\sqrt{9 - 4} = \\sqrt{5}$). d) Sai vì $\\vec{n}_P = (2; 1; -2)$."
+                    },
+                    {
+                        q: "Câu 4: Tỉ lệ người dân mắc bệnh X tại một địa phương là $1\\%$. Một xét nghiệm chẩn đoán bệnh X cho kết quả dương tính với $95\\%$ người mắc bệnh và cho kết quả dương tính giả với $2\\%$ người không mắc bệnh:",
+                        items: [
+                            { text: "a) Xác suất một người ngẫu nhiên mắc bệnh X là $0,01$.", ans: true },
+                            { text: "b) Xác suất một người không mắc bệnh X nhưng có kết quả dương tính là $0,0198$.", ans: true },
+                            { text: "c) Xác suất để một người ngẫu nhiên có kết quả xét nghiệm dương tính là $0,0293$.", ans: true },
+                            { text: "d) Nếu một người có kết quả dương tính, xác suất người đó thực sự mắc bệnh lớn hơn $50\\%$.", ans: false }
+                        ],
+                        exp: "a) Đúng. b) Đúng ($0,99 \\cdot 0,02 = 0,0198$). c) Đúng ($0,01\\cdot 0,95 + 0,0198 = 0,0293$). d) Sai ($0,0095 / 0,0293 \\approx 32,4\\% < 50\\%$)."
+                    }
+                ],
+                phan3: [
+                    { q: "Câu 1: Một ô tô đang chạy với vận tốc $20\\text{ m/s}$ thì người lái đạp phanh; ô tô chuyển động chậm dần với vận tốc $v(t) = -5t + 20\\text{ (m/s)}$. Tính quãng đường ô tô di chuyển được từ lúc đạp phanh đến khi dừng hẳn (mét).", ans: "40", exp: "Dừng khi $t = 4\\text{ s}$. $s = \\int_0^4 (-5t + 20)\\,dt = 40\\text{ m}$." },
+                    { q: "Câu 2: Trong không gian $Oxyz$, cho $A(1; 0; 2)$, $B(3; 2; 0)$, $C(2; 4; 4)$. Gọi $G(a; b; c)$ là trọng tâm $\\triangle ABC$. Tính $a + b + c$.", ans: "6", exp: "$G(2; 2; 2) \\Rightarrow a + b + c = 6$." },
+                    { q: "Câu 3: Tính diện tích hình phẳng giới hạn bởi đồ thị hàm số $y = -x^2 + 4x$ và trục hoành (làm tròn đến hàng phần mười).", ans: "10.7", exp: "$S = \\int_0^4 (-x^2 + 4x)\\,dx = \\dfrac{32}{3} \\approx 10,7$." },
+                    { q: "Câu 4: Cho mẫu số liệu ghép nhóm có tứ phân vị $Q_1 = 18,4$ và $Q_3 = 27,9$. Tính khoảng tứ phân vị $\\Delta_Q$.", ans: "9.5", exp: "$\\Delta_Q = 27,9 - 18,4 = 9,5$." },
+                    { q: "Câu 5: Trong không gian $Oxyz$, tính khoảng cách từ điểm $M(2; -1; 3)$ đến mặt phẳng $(P): x + 2y - 2z + 12 = 0$.", ans: "2", exp: "$d = \\dfrac{|2 - 2 - 6 + 12|}{3} = \\dfrac{6}{3} = 2$." },
+                    { q: "Câu 6: Một hộp có 4 bi đỏ và 6 bi xanh. Lấy ngẫu nhiên lần lượt 2 bi không hoàn lại. Tính xác suất để cả 2 bi lấy ra đều màu đỏ (làm tròn đến hàng phần trăm).", ans: "0.13", exp: "$P = \\dfrac{4}{10} \\cdot \\dfrac{3}{9} = \\dfrac{2}{15} \\approx 0,13$." }
+                ]
+            }
+        ];
+
+        const container = document.getElementById("noi-dung-de");
+        const timers = {};
+
+        danhSachDe.forEach((de, index) => {
+            const nutTruoc = index > 0
+                ? `<button class="nav-btn" onclick="moDe(${danhSachDe[index - 1].id})">← ${danhSachDe[index - 1].tenNgan}</button>`
+                : `<span></span>`;
+
+            const nutSau = index < danhSachDe.length - 1
+                ? `<button class="nav-btn" onclick="moDe(${danhSachDe[index + 1].id})">Đề tiếp theo: ${danhSachDe[index + 1].tenNgan} →</button>`
+                : `<span></span>`;
+
+            // Phần I: 12 câu trắc nghiệm nhiều lựa chọn
+            const phan1HTML = de.phan1.map((q, qIdx) => {
+                const optionsHTML = q.opts.map((opt, oIdx) => {
+                    const nhan = String.fromCharCode(65 + oIdx);
+                    return `
+                        <label class="quiz-option" id="p1-opt-${de.id}-${qIdx}-${oIdx}">
+                            <input type="radio" name="de-${de.id}-p1-${qIdx}" value="${oIdx}">
+                            <span><strong>${nhan}.</strong> ${opt}</span>
+                        </label>
+                    `;
+                }).join("");
+
+                return `
+                    <div class="quiz-item">
+                        <div class="quiz-question">${q.q}</div>
+                        <div class="quiz-options">${optionsHTML}</div>
+                        <div class="quiz-explain" id="p1-exp-${de.id}-${qIdx}">
+                            <strong>Lời giải:</strong> ${q.exp}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Phần II: 4 câu trắc nghiệm Đúng / Sai
+            const phan2HTML = de.phan2.map((q, qIdx) => {
+                const rowsHTML = q.items.map((item, iIdx) => `
+                    <tr class="tf-row" id="p2-row-${de.id}-${qIdx}-${iIdx}">
+                        <td>${item.text}</td>
+                        <td class="center">
+                            <input type="radio" name="de-${de.id}-p2-${qIdx}-${iIdx}" value="true">
+                        </td>
+                        <td class="center">
+                            <input type="radio" name="de-${de.id}-p2-${qIdx}-${iIdx}" value="false">
+                        </td>
+                    </tr>
+                `).join("");
+
+                return `
+                    <div class="quiz-item">
+                        <div class="quiz-question">${q.q}</div>
+                        <table class="tf-table">
+                            <thead>
+                                <tr>
+                                    <th>Mệnh đề</th>
+                                    <th class="center">Đúng</th>
+                                    <th class="center">Sai</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHTML}</tbody>
+                        </table>
+                        <div class="quiz-explain" id="p2-exp-${de.id}-${qIdx}">
+                            <strong>Lời giải:</strong> ${q.exp}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Phần III: 6 câu trắc nghiệm trả lời ngắn
+            const phan3HTML = de.phan3.map((item, sIdx) => `
+                <div class="quiz-item">
+                    <div class="quiz-question">${item.q}</div>
+                    <div>
+                        <input type="text" class="short-answer-input" id="p3-in-${de.id}-${sIdx}" placeholder="Nhập đáp án số...">
+                    </div>
+                    <div class="quiz-explain" id="p3-exp-${de.id}-${sIdx}">
+                        <strong>Đáp án chuẩn: ${item.ans}</strong><br>
+                        <strong>Lời giải:</strong> ${item.exp}
+                    </div>
+                </div>
+            `).join("");
+
+            const phutDinhDang = String(de.thoiGianPhut).padStart(2, "0");
+
+            const sectionHTML = `
+                <section id="de-${de.id}" class="exam-section ${de.id === 1 ? 'active' : ''}">
+                    <div class="card exam-header-card">
+                        <div class="exam-title-group">
+                            <h1>${de.tieuDe}</h1>
+                            <div class="exam-meta">${de.moTa}</div>
+                        </div>
+                        <div class="timer-box">
+                            <span>⏱️ Thời gian:</span>
+                            <span class="timer-display" id="timer-${de.id}">${phutDinhDang}:00</span>
+                            <button class="btn-timer" id="btn-timer-${de.id}" onclick="batDauDemNguoc(${de.id}, ${de.thoiGianPhut})">Bắt đầu</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Phần I. Trắc nghiệm nhiều phương án lựa chọn (12 câu — 3,0 điểm)</h3>
+                        <div class="part-subtitle">Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án (0,25 điểm/câu).</div>
+                        ${phan1HTML}
+                    </div>
+
+                    <div class="card">
+                        <h3>Phần II. Trắc nghiệm đúng sai (4 câu — 4,0 điểm)</h3>
+                        <div class="part-subtitle">Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</div>
+                        ${phan2HTML}
+                    </div>
+
+                    <div class="card">
+                        <h3>Phần III. Trắc nghiệm trả lời ngắn (6 câu — 3,0 điểm)</h3>
+                        <div class="part-subtitle">Thí sinh trả lời từ câu 1 đến câu 6. Điền kết quả số (dùng dấu chấm hoặc dấu phẩy cho số thập phân, 0,5 điểm/câu).</div>
+                        ${phan3HTML}
+                    </div>
+
+                    <div class="submit-bar">
+                        <div class="btn-group">
+                            <button class="btn-submit" onclick="nopBai(${de.id})">Nộp bài & Chấm điểm</button>
+                            <button class="btn-reset" onclick="lamLaiDe(${de.id}, ${de.thoiGianPhut})">Làm lại đề</button>
+                        </div>
+                        <div class="result-summary" id="ket-qua-${de.id}"></div>
+                    </div>
+
+                    <div class="lesson-navigation">
+                        ${nutTruoc}
+                        ${nutSau}
+                    </div>
+                </section>
+            `;
+            container.insertAdjacentHTML("beforeend", sectionHTML);
+        });
+
+        function batDauDemNguoc(deId, soPhut) {
+            if (timers[deId]) return;
+
+            const btn = document.getElementById(`btn-timer-${deId}`);
+            btn.textContent = "Đang làm bài...";
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+
+            let tongGiay = soPhut * 60;
+            const display = document.getElementById(`timer-${deId}`);
+
+            timers[deId] = setInterval(() => {
+                tongGiay--;
+                const m = String(Math.floor(tongGiay / 60)).padStart(2, "0");
+                const s = String(tongGiay % 60).padStart(2, "0");
+                display.textContent = `${m}:${s}`;
+
+                if (tongGiay <= 0) {
+                    clearInterval(timers[deId]);
+                    delete timers[deId];
+                    alert("Hết thời gian làm bài! Hệ thống tự động chấm điểm.");
+                    nopBai(deId);
+                }
+            }, 1000);
+        }
+
+        function nopBai(deId) {
+            const de = danhSachDe.find(d => d.id === deId);
+            if (!de) return;
+
+            if (timers[deId]) {
+                clearInterval(timers[deId]);
+                delete timers[deId];
+                const btn = document.getElementById(`btn-timer-${deId}`);
+                btn.textContent = "Đã nộp bài";
+                btn.disabled = true;
+            }
+
+            let diemPhan1 = 0;
+            let soDungP1 = 0;
+
+            // Chấm Phần I (0.25đ / câu)
+            de.phan1.forEach((q, qIdx) => {
+                const selected = document.querySelector(`input[name="de-${deId}-p1-${qIdx}"]:checked`);
+                q.opts.forEach((_, oIdx) => {
+                    const label = document.getElementById(`p1-opt-${deId}-${qIdx}-${oIdx}`);
+                    label.classList.remove("correct", "wrong");
+                    if (oIdx === q.ans) {
+                        label.classList.add("correct");
+                    }
+                });
+
+                if (selected) {
+                    const val = Number(selected.value);
+                    if (val === q.ans) {
+                        soDungP1++;
+                        diemPhan1 += 0.25;
+                    } else {
+                        const wrongLabel = document.getElementById(`p1-opt-${deId}-${qIdx}-${val}`);
+                        if (wrongLabel) wrongLabel.classList.add("wrong");
+                    }
+                }
+                document.getElementById(`p1-exp-${deId}-${qIdx}`).style.display = "block";
+            });
+
+            // Chấm Phần II (Thang điểm chuẩn BGD: 1 ý = 0.1, 2 ý = 0.25, 3 ý = 0.5, 4 ý = 1.0)
+            let diemPhan2 = 0;
+            let tongYDungP2 = 0;
+            const bangDiemP2 = [0, 0.1, 0.25, 0.5, 1.0];
+
+            de.phan2.forEach((q, qIdx) => {
+                let soYDungCau = 0;
+                q.items.forEach((item, iIdx) => {
+                    const row = document.getElementById(`p2-row-${deId}-${qIdx}-${iIdx}`);
+                    row.classList.remove("correct-row", "wrong-row");
+                    const selected = document.querySelector(`input[name="de-${deId}-p2-${qIdx}-${iIdx}"]:checked`);
+                    if (selected) {
+                        const userBool = selected.value === "true";
+                        if (userBool === item.ans) {
+                            soYDungCau++;
+                            tongYDungP2++;
+                            row.classList.add("correct-row");
+                        } else {
+                            row.classList.add("wrong-row");
+                        }
+                    } else {
+                        row.classList.add("wrong-row");
+                    }
+                });
+                diemPhan2 += bangDiemP2[soYDungCau];
+                document.getElementById(`p2-exp-${deId}-${qIdx}`).style.display = "block";
+            });
+
+            // Chấm Phần III (0.5đ / câu)
+            let diemPhan3 = 0;
+            let soDungP3 = 0;
+
+            de.phan3.forEach((item, sIdx) => {
+                const input = document.getElementById(`p3-in-${deId}-${sIdx}`);
+                const userAns = input.value.trim().replace(",", ".");
+                const trueAns = item.ans.trim().replace(",", ".");
+
+                input.classList.remove("correct-input", "wrong-input");
+                if (userAns !== "" && Number(userAns) === Number(trueAns)) {
+                    soDungP3++;
+                    diemPhan3 += 0.5;
+                    input.classList.add("correct-input");
+                } else {
+                    input.classList.add("wrong-input");
+                }
+                document.getElementById(`p3-exp-${deId}-${sIdx}`).style.display = "block";
+            });
+
+            const tongDiem = (diemPhan1 + diemPhan2 + diemPhan3).toFixed(2);
+            document.getElementById(`ket-qua-${deId}`).textContent =
+                `Tổng điểm: ${tongDiem}/10 (P1: ${soDungP1}/12 câu • P2: ${tongYDungP2}/16 ý • P3: ${soDungP3}/6 câu)`;
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function lamLaiDe(deId, soPhut) {
+            const de = danhSachDe.find(d => d.id === deId);
+            if (!de) return;
+
+            if (timers[deId]) {
+                clearInterval(timers[deId]);
+                delete timers[deId];
+            }
+
+            const phutDinhDang = String(soPhut).padStart(2, "0");
+            document.getElementById(`timer-${deId}`).textContent = `${phutDinhDang}:00`;
+            const btn = document.getElementById(`btn-timer-${deId}`);
+            btn.textContent = "Bắt đầu";
+            btn.disabled = false;
+            btn.style.opacity = "1";
+
+            de.phan1.forEach((q, qIdx) => {
+                document.querySelectorAll(`input[name="de-${deId}-p1-${qIdx}"]`).forEach(inp => inp.checked = false);
+                q.opts.forEach((_, oIdx) => {
+                    document.getElementById(`p1-opt-${deId}-${qIdx}-${oIdx}`).classList.remove("correct", "wrong");
+                });
+                document.getElementById(`p1-exp-${deId}-${qIdx}`).style.display = "none";
+            });
+
+            de.phan2.forEach((q, qIdx) => {
+                q.items.forEach((_, iIdx) => {
+                    document.querySelectorAll(`input[name="de-${deId}-p2-${qIdx}-${iIdx}"]`).forEach(inp => inp.checked = false);
+                    document.getElementById(`p2-row-${deId}-${qIdx}-${iIdx}`).classList.remove("correct-row", "wrong-row");
+                });
+                document.getElementById(`p2-exp-${deId}-${qIdx}`).style.display = "none";
+            });
+
+            de.phan3.forEach((_, sIdx) => {
+                const input = document.getElementById(`p3-in-${deId}-${sIdx}`);
+                input.value = "";
+                input.classList.remove("correct-input", "wrong-input");
+                document.getElementById(`p3-exp-${deId}-${sIdx}`).style.display = "none";
+            });
+
+            document.getElementById(`ket-qua-${deId}`).textContent = "";
+        }
+
+        function moDe(deId) {
+            document.querySelectorAll(".exam-section").forEach(sec => sec.classList.remove("active"));
+            const deCanMo = document.getElementById(`de-${deId}`);
+            if (deCanMo) deCanMo.classList.add("active");
+
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.classList.remove("active");
+                if (Number(link.dataset.de) === deId) {
+                    link.classList.add("active");
+                }
+            });
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+
+</html>

@@ -4,100 +4,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lý Thuyết Toán 12 | Math_TTTTTH</title>
+    <title>Math_TTTTTH - Toán 12 Đầy Đủ</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
     <style>
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #f4f7f6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            color: #333;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #1f2937;
+            line-height: 1.65;
         }
 
-        /* 1. Thanh Header ở trên cùng */
-        header {
+        /* Thanh điều hướng phía trên */
+        .top-navbar {
+            height: 52px;
             background-color: #ffffff;
-            padding: 12px 40px;
+            border-bottom: 1px solid #e5e7eb;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            z-index: 10;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .logo-area {
+        .brand {
             display: flex;
             align-items: center;
             gap: 10px;
             font-weight: bold;
-            font-size: 20px;
-            color: #1e3c72;
-        }
-
-        .logo-icon {
-            background: #1e3c72;
-            color: white;
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 18px;
-        }
-
-        .nav-link {
+            color: #1d4ed8;
             text-decoration: none;
-            color: #1e3c72;
-            font-weight: 600;
+            font-size: 16px;
         }
 
-        .nav-link:hover {
-            text-decoration: underline;
+        .brand-badge {
+            width: 28px;
+            height: 28px;
+            background-color: #1d4ed8;
+            color: #ffffff;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
         }
 
-        /* 2. Khung chứa phần thân bên dưới header */
+        .top-menu {
+            display: flex;
+            gap: 80px;
+            font-size: 14px;
+        }
+
+        .top-menu a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .top-menu a:hover {
+            color: #1d4ed8;
+        }
+
+        /* Khung chính: Sidebar + Nội dung */
         .main-wrapper {
             display: flex;
-            flex: 1;
+            min-height: calc(100vh - 52px);
         }
 
-        /* 3. Sidebar mục lục bên trái */
+        /* Sidebar mục lục bên trái */
         .sidebar {
-            width: 260px;
-            background-color: #2c3e50;
-            color: #ecf0f1;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
+            width: 250px;
+            flex-shrink: 0;
+            background-color: #263849;
+            color: #e2e8f0;
+            padding: 18px 12px;
         }
 
-        .sidebar-header {
-            margin-bottom: 25px;
+        .sidebar-title {
             text-align: center;
-        }
-
-        .site-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #3498db;
-            text-transform: uppercase;
-        }
-
-        .nav-section {
-            margin-bottom: 25px;
-        }
-
-        .nav-section h3 {
             font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #60a5fa;
+            margin-bottom: 16px;
+        }
+
+        .chapter-heading {
+            font-size: 11px;
+            font-weight: bold;
             text-transform: uppercase;
-            color: #95a5a6;
-            margin-bottom: 10px;
-            padding-left: 5px;
+            color: #cbd5e1;
+            margin: 16px 6px 8px;
+            line-height: 1.4;
         }
 
         .nav-list {
@@ -105,118 +118,549 @@
         }
 
         .nav-list li {
+            margin-bottom: 4px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 8px 10px;
+            border-radius: 6px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 12.5px;
+            line-height: 1.4;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .nav-link.active {
+            background-color: #3b4f63;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Khu vực nội dung bên phải */
+        .main-content {
+            flex: 1;
+            padding: 20px 28px 40px;
+        }
+
+        .lesson-section {
+            display: none;
+        }
+
+        .lesson-section.active {
+            display: block;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .card h1,
+        .card h2 {
+            font-size: 20px;
+            color: #111827;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: #1d4ed8;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .card ul,
+        .card ol {
+            margin: 6px 0 12px 22px;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .card li {
             margin-bottom: 5px;
         }
 
-        .nav-list a {
-            text-decoration: none;
-            color: #ecf0f1;
-            display: block;
-            padding: 8px 10px;
-            border-radius: 5px;
-            transition: background 0.3s;
+        .example-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #263849;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-top: 10px;
             font-size: 14px;
         }
 
-        .nav-list a:hover,
-        .nav-list a.active {
-            background-color: #34495e;
+        /* Cụm nút chuyển bài trước / sau */
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 22px;
+            gap: 12px;
         }
 
-        /* 4. Khu vực nội dung chính ở bên phải */
-        .main-content {
-            flex: 1;
-            padding: 40px;
+        .nav-btn {
+            padding: 10px 18px;
+            background-color: #263849;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
         }
 
-        .content-header {
-            background-color: #ffffff;
-            padding: 20px 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            margin-bottom: 30px;
+        .nav-btn:hover {
+            background-color: #1a2733;
+            transform: translateY(-1px);
         }
 
-        .page-title {
-            font-size: 26px;
-            color: #2c3e50;
-        }
+        @media (max-width: 768px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
 
-        .content-body {
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            line-height: 1.6;
-        }
+            .sidebar {
+                width: 100%;
+            }
 
-        .content-body h2 {
-            color: #2c3e50;
-            margin-bottom: 15px;
+            .top-menu {
+                gap: 20px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Thanh Header trên cùng -->
-    <!-- Thanh Header trên cùng -->
-    <header>
-        <!-- Biến Logo thành nút bấm về trang chủ luôn cho tiện -->
-        <a href="../home/home.html" class="logo-area" style="text-decoration: none;">
-            <span class="logo-icon">M</span>
-            <span style="color: #1e3c72;">Math_TTTTTH</span>
+    <!-- Thanh điều hướng phía trên -->
+    <header class="top-navbar">
+        <a href="#" class="brand" onclick="moBai(1); return false;">
+            <span class="brand-badge">M</span>
+            <span>Math_TTTTTH</span>
         </a>
-        <a href="http://127.0.0.1:5500/wed/pages/bai_tap/bai_tap.html" class="nav-link">Bài Tập </a>
-        <a href="http://127.0.0.1:5500/wed/pages/luyen_de/luyen_de.html" class="nav-link">Luyện Đề </a>
-        <!-- Nút Trang chủ bên phải -->
-        <a href="../home/home.html" class="nav-link">Trang chủ</a>
+        <nav class="top-menu">
+            <a href="http://127.0.0.1:5500/wed/pages/bai_tap/bai_tap.html">Bài
+                Tập</a>
+            <a href="#luyende">Luyện Đề</a>
+            <a href="http://127.0.0.1:5500/wed/pages/home/home.html">Trang chủ</a>
+        </nav>
     </header>
 
-    <!-- Phần thân chứa Sidebar và Nội dung -->
+    <!-- Phần thân: Sidebar và Nội dung -->
     <div class="main-wrapper">
-
         <!-- Sidebar Mục lục bên trái -->
-        <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="site-title">Mục Lục</div>
-            </div>
+        <aside class="sidebar">
+            <div class="sidebar-title">MỤC LỤC</div>
 
-            <div class="nav-section">
-                <ul class="nav-list">
-                    <li><a href="#"></a><b>CHƯƠNG I. ỨNG DỤNG ĐẠO HÀM ĐỂ KHẢO SÁT VÀ VẼ ĐỒ THỊ HÀM SỐ</b></a></li>
-                    <li><a href="#" class="active">Bài 1: Tính đơn điệu và cực trị của hàm số</a></li>
-                    <li><a href="#">Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số</a></li>
-                    <li><a href="#">Bài 3. Đường tiệm cận của đồ thị hàm số</a></li>
-                    <li><a href="#">Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số</a></li>
-                    <li><a href="#">Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn</a></li>
-                    <li><a href="#"></a><b>CHƯƠNG II. VECTƠ VÀ HỆ TRỤC TOẠ ĐỘ TRONG KHÔNG GIAN</b></a></li>
-                    <li><a href="#">Bài 6. Vectơ trong không gian</a></li>
-                    <li><a href="#">Bài 7. Hệ trục toạ độ trong không gian</a></li>
-                    <li><a href="#">Bài 8. Biểu thức toạ độ của các phép toán vectơ</a></li>
-                    <li><a href="#"><b>CHƯƠNG III.CÁC SỐ ĐẶC TRƯNG ĐO MỨC ĐỘ PHẦN TÁN CỦA MẪU SỐ LIỆU GHÉP NHÓM</b></a>
-                    </li>
-                    <li><a href="#">Bài 9. Khoảng biến thiên và khoáng tư phân vị</a></li>
-                    <li><a href="#">Bài 10. Phương sai và độ lệch chuân</a></li>
-                </ul>
-            </div>
-        </nav>
+            <div class="chapter-heading">CHƯƠNG I. ỨNG DỤNG ĐẠO HÀM ĐỂ KHẢO SÁT VÀ VẼ ĐỒ THỊ HÀM SỐ</div>
+            <ul class="nav-list">
+                <li><a href="#bai-1" class="nav-link active" data-bai="1" onclick="moBai(1); return false;">Bài 1: Tính
+                        đơn điệu và cực trị của hàm số</a></li>
+                <li><a href="#bai-2" class="nav-link" data-bai="2" onclick="moBai(2); return false;">Bài 2. Giá trị lớn
+                        nhất và giá trị nhỏ nhất của hàm số</a></li>
+                <li><a href="#bai-3" class="nav-link" data-bai="3" onclick="moBai(3); return false;">Bài 3. Đường tiệm
+                        cận của đồ thị hàm số</a></li>
+                <li><a href="#bai-4" class="nav-link" data-bai="4" onclick="moBai(4); return false;">Bài 4. Khảo sát sự
+                        biến thiên và vẽ đồ thị của hàm số</a></li>
+                <li><a href="#bai-5" class="nav-link" data-bai="5" onclick="moBai(5); return false;">Bài 5. Ứng dụng đạo
+                        hàm để giải quyết một số vấn đề liên quan đến thực tiễn</a></li>
+            </ul>
+
+            <div class="chapter-heading">CHƯƠNG II. VECTƠ VÀ HỆ TRỤC TOẠ ĐỘ TRONG KHÔNG GIAN</div>
+            <ul class="nav-list">
+                <li><a href="#bai-6" class="nav-link" data-bai="6" onclick="moBai(6); return false;">Bài 6. Vectơ trong
+                        không gian</a></li>
+                <li><a href="#bai-7" class="nav-link" data-bai="7" onclick="moBai(7); return false;">Bài 7. Hệ trục toạ
+                        độ trong không gian</a></li>
+                <li><a href="#bai-8" class="nav-link" data-bai="8" onclick="moBai(8); return false;">Bài 8. Biểu thức
+                        toạ độ của các phép toán vectơ</a></li>
+            </ul>
+
+            <div class="chapter-heading">CHƯƠNG III. CÁC SỐ ĐẶC TRƯNG ĐO MỨC ĐỘ PHÂN TÁN CỦA MẪU SỐ LIỆU GHÉP NHÓM</div>
+            <ul class="nav-list">
+                <li><a href="#bai-9" class="nav-link" data-bai="9" onclick="moBai(9); return false;">Bài 9. Khoảng biến
+                        thiên và khoảng tứ phân vị</a></li>
+                <li><a href="#bai-10" class="nav-link" data-bai="10" onclick="moBai(10); return false;">Bài 10. Phương
+                        sai và độ lệch chuẩn</a></li>
+            </ul>
+        </aside>
 
         <!-- Nội dung chính bên phải -->
-        <main class="main-content">
-            <div class="content-header">
-                <h1 class="page-title">Bài 1: Tính đơn điệu và cực trị của hàm số</h1>
-            </div>
-
-            <div class="content-body">
-                <h2>1.1 Sự biến thiên của hàm số</h2>
-                <p>Nội dung chi tiết về định nghĩa đồng biến, nghịch biến và các ví dụ minh họa sẽ được hiển thị ở khu
-                    vực này.</p>
-            </div>
-        </main>
-
+        <main class="main-content" id="noi-dung-chinh"></main>
     </div>
 
+    <script>
+        const danhSachBai = [
+            {
+                so: 1,
+                tieuDe: "Bài 1: Tính đơn điệu và cực trị của hàm số",
+                cards: [
+                    {
+                        tieuDeCard: "1. Sự biến thiên của hàm số",
+                        noiDung: `
+                            <p>Cho hàm số $y = f(x)$ xác định trên tập $K$ (khoảng, đoạn hoặc nửa khoảng):</p>
+                            <ul>
+                                <li><strong>Đồng biến:</strong> $\\forall x_1, x_2 \\in K,\\; x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$.</li>
+                                <li><strong>Nghịch biến:</strong> $\\forall x_1, x_2 \\in K,\\; x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$.</li>
+                            </ul>
+                            <p><strong>Định lý xét tính đơn điệu:</strong> Cho $f$ có đạo hàm trên khoảng $I$:</p>
+                            <ul>
+                                <li>Nếu $f'(x) > 0, \\; \\forall x \\in I$ thì hàm số đồng biến trên $I$.</li>
+                                <li>Nếu $f'(x) < 0, \\; \\forall x \\in I$ thì hàm số nghịch biến trên $I$.</li>
+                                <li>Nếu $f'(x) \\ge 0$ (hoặc $f'(x) \\le 0$) trên $I$ và chỉ bằng $0$ tại một số hữu hạn điểm thì hàm số vẫn đồng biến (hoặc nghịch biến) trên $I$.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        tieuDeCard: "2. Cực trị của hàm số & Ví dụ minh họa",
+                        noiDung: `
+                            <ul>
+                                <li><strong>Điểm cực đại $x_0$:</strong> tồn tại $(a; b)$ chứa $x_0$ sao cho $f(x) < f(x_0)$ với mọi $x \\in (a; b) \\setminus \\{x_0\\}$. Giá trị cực đại là $y_{\\text{CĐ}} = f(x_0)$.</li>
+                                <li><strong>Điểm cực tiểu $x_0$:</strong> tồn tại $(a; b)$ chứa $x_0$ sao cho $f(x) > f(x_0)$ với mọi $x \\in (a; b) \\setminus \\{x_0\\}$. Giá trị cực tiểu là $y_{\\text{CT}} = f(x_0)$.</li>
+                                <li><strong>Dấu hiệu nhận biết:</strong> Nếu $f'(x)$ đổi dấu từ dương sang âm qua $x_0$ thì $x_0$ là điểm cực đại; đổi dấu từ âm sang dương qua $x_0$ thì $x_0$ là điểm cực tiểu.</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Ví dụ:</strong> Xét hàm số $y = x^3 - 3x + 1$ trên $\\mathbb{R}$. Ta có $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$.<br>
+                                Hàm số đồng biến trên $(-\\infty; -1)$ và $(1; +\\infty)$, nghịch biến trên $(-1; 1)$.<br>
+                                Điểm cực đại $x_{\\text{CĐ}} = -1$, $y_{\\text{CĐ}} = 3$; điểm cực tiểu $x_{\\text{CT}} = 1$, $y_{\\text{CT}} = -1$.
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                so: 2,
+                tieuDe: "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+                cards: [
+                    {
+                        tieuDeCard: "1. Định nghĩa GTLN - GTNN",
+                        noiDung: `
+                            <p>Cho hàm số $y = f(x)$ xác định trên tập $D$:</p>
+                            <ul>
+                                <li>Số $M$ gọi là <strong>giá trị lớn nhất</strong> của $f(x)$ trên $D$ nếu $\\forall x \\in D, f(x) \\le M$ và $\\exists x_0 \\in D$ sao cho $f(x_0) = M$. Ký hiệu: $\\max_{x \\in D} f(x) = M$.</li>
+                                <li>Số $m$ gọi là <strong>giá trị nhỏ nhất</strong> của $f(x)$ trên $D$ nếu $\\forall x \\in D, f(x) \\ge m$ và $\\exists x_0 \\in D$ sao cho $f(x_0) = m$. Ký hiệu: $\\min_{x \\in D} f(x) = m$.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        tieuDeCard: "2. Tìm GTLN, GTNN trên đoạn [a; b] & Ví dụ",
+                        noiDung: `
+                            <p>Cho hàm số $y = f(x)$ liên tục trên đoạn $[a; b]$ và có đạo hàm trên $(a; b)$, có thể có một số điểm không có đạo hàm:</p>
+                            <ol>
+                                <li>Tìm các điểm $x_1, x_2, \\dots, x_n \\in (a; b)$ mà tại đó $f'(x) = 0$ hoặc $f'(x)$ không tồn tại.</li>
+                                <li>Tính $f(a), f(b)$ và $f(x_1), f(x_2), \\dots, f(x_n)$.</li>
+                                <li>Số lớn nhất trong các giá trị trên là $\\max_{[a; b]} f(x)$, số nhỏ nhất là $\\min_{[a; b]} f(x)$.</li>
+                            </ol>
+                            <div class="example-box">
+                                <strong>Ví dụ:</strong> Tìm GTLN, GTNN của $f(x) = x^3 - 3x^2 + 1$ trên $[-1; 2]$.<br>
+                                $f'(x) = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$ (đều thuộc $[-1; 2]$).<br>
+                                Tính: $f(-1) = -3$, $f(0) = 1$, $f(2) = -3$. Vậy $\\max_{[-1; 2]} f(x) = 1$ và $\\min_{[-1; 2]} f(x) = -3$.
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                so: 3,
+                tieuDe: "Bài 3. Đường tiệm cận của đồ thị hàm số",
+                cards: [
+                    {
+                        tieuDeCard: "1. Tiệm cận ngang và tiệm cận đứng",
+                        noiDung: `
+                            <ul>
+                                <li><strong>Tiệm cận ngang:</strong> Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.</li>
+                                <li><strong>Tiệm cận đứng:</strong> Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn sau tồn tại và bằng vô cực: $\\lim_{x \\to x_0^+} f(x) = \\pm\\infty$, $\\lim_{x \\to x_0^-} f(x) = \\pm\\infty$.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        tieuDeCard: "2. Tiệm cận xiên & Ví dụ minh họa",
+                        noiDung: `
+                            <p>Đường thẳng $y = ax + b$ ($a \\ne 0$) gọi là <strong>tiệm cận xiên</strong> của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$.</p>
+                            <p>Cách tìm $a, b$: $a = \\lim_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$ và $b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$.</p>
+                            <div class="example-box">
+                                <strong>Ví dụ:</strong> Tìm các đường tiệm cận của đồ thị hàm số $y = \\dfrac{2x - 1}{x + 1}$.<br>
+                                Tiệm cận ngang: $y = 2$ (vì $\\lim_{x \\to \\pm\\infty} \\dfrac{2x - 1}{x + 1} = 2$).<br>
+                                Tiệm cận đứng: $x = -1$ (vì $\\lim_{x \\to (-1)^+} y = -\\infty$, $\\lim_{x \\to (-1)^-} y = +\\infty$).
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                so: 4,
+                tieuDe: "Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+                cards: [
+                    {
+                        tieuDeCard: "1. Các bước khảo sát và vẽ đồ thị",
+                        noiDung: `
+                            <ol>
+                                <li><strong>Tìm tập xác định</strong> của hàm số.</li>
+                                <li><strong>Xét sự biến thiên:</strong> Tính đạo hàm $y'$, tìm nghiệm của $y' = 0$ hoặc điểm $y'$ không xác định; xét dấu $y'$, tìm khoảng đơn điệu, cực trị, giới hạn tại vô cực và các tiệm cận; lập <strong>bảng biến thiên</strong>.</li>
+                                <li><strong>Vẽ đồ thị:</strong> Xác định các điểm đặc biệt (cực trị, giao với các trục tọa độ) và vẽ đồ thị dựa trên bảng biến thiên và các đường tiệm cận.</li>
+                            </ol>
+                        `
+                    },
+                    {
+                        tieuDeCard: "2. Các dạng đồ thị thường gặp & Ví dụ",
+                        noiDung: `
+                            <ul>
+                                <li>Hàm bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\ne 0$) luôn nhận điểm uốn (điểm đối xứng) làm tâm đối xứng.</li>
+                                <li>Hàm phân thức hữu tỉ bậc nhất trên bậc nhất $y = \\dfrac{ax + b}{cx + d}$ ($c \\ne 0, ad - bc \\ne 0$) nhận giao điểm hai đường tiệm cận làm tâm đối xứng.</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Ví dụ:</strong> Với $y = x^3 - 3x + 1$, đồ thị có điểm cực đại $(-1; 3)$, điểm cực tiểu $(1; -1)$ và tâm đối xứng là $I(0; 1)$.
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                so: 5,
+                tieuDe: "Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+                cards: [
+                    {
+                        tieuDeCard: "1. Ý nghĩa vật lý và kinh tế của đạo hàm",
+                        noiDung: `
+                            <ul>
+                                <li><strong>Vận tốc và gia tốc:</strong> Nếu quãng đường chuyển động là $s(t)$ thì vận tốc tức thời là $v(t) = s'(t)$, gia tốc tức thời là $a(t) = v'(t) = s''(t)$.</li>
+                                <li><strong>Chi phí và lợi nhuận biên:</strong> Nếu $C(x)$ là chi phí sản xuất $x$ đơn vị sản phẩm thì $C'(x)$ là chi phí biên; lợi nhuận $P(x) = R(x) - C(x)$ đạt cực đại khi $P'(x) = 0$ (tại điểm $R'(x) = C'(x)$).</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        tieuDeCard: "2. Bài toán tối ưu & Ví dụ minh họa",
+                        noiDung: `
+                            <p>Để giải bài toán tối ưu: đặt ẩn phù hợp với điều kiện thực tế, lập hàm số biểu diễn đại lượng cần tìm GTLN/GTNN theo biến đó, rồi dùng đạo hàm tìm giá trị tối ưu.</p>
+                            <div class="example-box">
+                                <strong>Ví dụ:</strong> Một tấm bìa hình vuông cạnh $6\\text{ cm}$ được cắt bỏ ở 4 góc 4 hình vuông bằng nhau cạnh $x$ ($0 < x < 3$) rồi gập thành hình hộp chữ nhật không nắp.<br>
+                                Thể tích hộp là $V(x) = x(6 - 2x)^2 = 4x^3 - 24x^2 + 36x$.<br>
+                                Ta có $V'(x) = 12x^2 - 48x + 36 = 0 \\Leftrightarrow x = 1$ hoặc $x = 3$ (loại). Thể tích lớn nhất đạt được tại $x = 1\\text{ cm}$ với $V_{\\max} = 16\\text{ cm}^3$.
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                so: 6,
+                tieuDe: "Bài 6. Vectơ trong không gian",
+                cards: [
+                    {
+                        tieuDeCard: "1. Khái niệm vectơ và các phép toán",
+                        noiDung: `
+                            <p>Các định nghĩa về vectơ, độ dài vectơ, hai vectơ cùng phương, cùng hướng, bằng nhau, vectơ-không trong không gian hoàn toàn tương tự như trong mặt phẳng.</p>
+                            <ul>
+                                <li><strong>Quy tắc ba điểm & hình bình hành:</strong> $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$; với hình bình hành $ABCD$, $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.</li>
+                                <li><strong>Quy tắc hình hộp:</strong> Cho hình hộp $ABCD.A'B'C'D'$, ta có $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        tieuDeCard: "2. Tích vô hướng và góc giữa hai vectơ",
+                        noiDung: `
+                            <p>Cho hai vectơ $\\vec{u}, \\vec{v}$ khác $\\vec{0}$:</p>
+                            <ul>
+                                <li>Tích vô hướng: $\\vec{u} \\cdot \\vec{v} = |\\vec{u}| \\cdot |\\vec{v}| \\cdot \\cos(\\vec{u}, \\vec{v})$.</li>
+                                <li>Cosin góc giữa hai vectơ: $\\cos(\\vec{u}, \\vec{v}) = \\dfrac{\\vec{u} \\cdot \\vec{v}}{|\\vec{u}| \\cdot |\\vec{v}|}$.</li>
+                                <li>Hai vectơ vuông góc khi và chỉ khi $\\vec{u} \\cdot \\vec{v} = 0$.</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Ví dụ:</strong> Trong hình lập phương $ABCD.A'B'C'D'$ cạnh $a$, góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{A'D'}$ bằng $90^\\circ$ vì $\\overrightarrow{A'D'} = \\overrightarrow{AD} \\perp \\overrightarrow{AB}$.
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                so: 7,
+                tieuDe: "Bài 7. Hệ trục toạ độ trong không gian",
+                cards: [
+                    {
+                        tieuDeCard: "1. Hệ trục toạ độ Oxyz và toạ độ điểm, vectơ",
+                        noiDung: `
+                            <p>Hệ trục toạ độ $Oxyz$ gồm ba trục $Ox, Oy, Oz$ đôi một vuông góc với nhau tại gốc toạ độ $O$. Các vectơ đơn vị trên ba trục lần lượt là $\\vec{i}, \\vec{j}, \\vec{k}$ có độ dài bằng $1$.</p>
+                            <ul>
+                                <li>Nếu $\\vec{a} = x\\vec{i} + y\\vec{j} + z\\vec{k}$ thì $\\vec{a} = (x; y; z)$.</li>
+                                <li>Điểm $M(x; y; z) \\Leftrightarrow \\overrightarrow{OM} = x\\vec{i} + y\\vec{j} + z\\vec{k}$.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        tieuDeCard: "2. Công thức trung điểm, trọng tâm và độ dài đoạn thẳng",
+                        noiDung: `
+                            <p>Cho $A(x_A; y_A; z_A)$ và $B(x_B; y_B; z_B)$:</p>
+                            <ul>
+                                <li><strong>Toạ độ vectơ $\\overrightarrow{AB}$:</strong> $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$.</li>
+                                <li><strong>Trung điểm $I$ của $AB$:</strong> $I\\left(\\dfrac{x_A + x_B}{2}; \\dfrac{y_A + y_B}{2}; \\dfrac{z_A + z_B}{2}\\right)$.</li>
+                                <li><strong>Trọng tâm $G$ của $\\triangle ABC$:</strong> $G\\left(\\dfrac{x_A + x_B + x_C}{3}; \\dfrac{y_A + y_B + y_C}{3}; \\dfrac{z_A + z_B + z_C}{3}\\right)$.</li>
+                                <li><strong>Độ dài đoạn $AB$:</strong> $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$.</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Ví dụ:</strong> Cho $A(1; 2; 0)$ và $B(3; 0; 2)$, trung điểm $I$ của $AB$ có toạ độ $I(2; 1; 1)$ và $AB = \\sqrt{2^2 + (-2)^2 + 2^2} = 2\\sqrt{3}$.
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                so: 8,
+                tieuDe: "Bài 8. Biểu thức toạ độ của các phép toán vectơ",
+                cards: [
+                    {
+                        tieuDeCard: "1. Cộng, trừ và nhân số với vectơ",
+                        noiDung: `
+                            <p>Cho $\\vec{u} = (x_1; y_1; z_1)$, $\\vec{v} = (x_2; y_2; z_2)$ và số thực $k$:</p>
+                            <ul>
+                                <li>$\\vec{u} + \\vec{v} = (x_1 + x_2; y_1 + y_2; z_1 + z_2)$.</li>
+                                <li>$\\vec{u} - \\vec{v} = (x_1 - x_2; y_1 - y_2; z_1 - z_2)$.</li>
+                                <li>$k\\vec{u} = (kx_1; ky_1; kz_1)$.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        tieuDeCard: "2. Tích vô hướng và ứng dụng tính góc, độ dài",
+                        noiDung: `
+                            <ul>
+                                <li><strong>Tích vô hướng:</strong> $\\vec{u} \\cdot \\vec{v} = x_1x_2 + y_1y_2 + z_1z_2$.</li>
+                                <li><strong>Độ dài vectơ:</strong> $|\\vec{u}| = \\sqrt{x_1^2 + y_1^2 + z_1^2}$.</li>
+                                <li><strong>Cosin góc giữa hai vectơ:</strong> $\\cos(\\vec{u}, \\vec{v}) = \\dfrac{x_1x_2 + y_1y_2 + z_1z_2}{\\sqrt{x_1^2 + y_1^2 + z_1^2} \\cdot \\sqrt{x_2^2 + y_2^2 + z_2^2}}$.</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Ví dụ:</strong> Cho $\\vec{u} = (1; -2; 2)$ và $\\vec{v} = (2; 1; 0)$, ta có $\\vec{u} \\cdot \\vec{v} = 1\\cdot 2 + (-2)\\cdot 1 + 2\\cdot 0 = 0$, suy ra $\\vec{u} \\perp \\vec{v}$.
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                so: 9,
+                tieuDe: "Bài 9. Khoảng biến thiên và khoảng tứ phân vị",
+                cards: [
+                    {
+                        tieuDeCard: "1. Khoảng biến thiên của mẫu số liệu ghép nhóm",
+                        noiDung: `
+                            <p>Cho mẫu số liệu ghép nhóm gồm các nhóm $[a_1; a_2), [a_2; a_3), \\dots, [a_k; a_{k+1})$ với tần số tương ứng $n_1, n_2, \\dots, n_k$ ($n_1 + n_k > 0$):</p>
+                            <ul>
+                                <li><strong>Khoảng biến thiên:</strong> $R = a_{k+1} - a_1$.</li>
+                                <li>Ý nghĩa: Đo mức độ phân tán chung của toàn bộ mẫu số liệu; khoảng biến thiên càng lớn thì độ phân tán càng cao.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        tieuDeCard: "2. Khoảng tứ phân vị & Ví dụ minh họa",
+                        noiDung: `
+                            <p><strong>Khoảng tứ phân vị:</strong> $\\Delta_Q = Q_3 - Q_1$, trong đó $Q_1$ là tứ phân vị thứ nhất và $Q_3$ là tứ phân vị thứ ba.</p>
+                            <p>Công thức xác định tứ phân vị $Q_p$ ($p \\in \\{1, 3\\}$) của nhóm $[u_m; u_{m+1})$ chứa tứ phân vị (với cỡ mẫu $n$, tần số nhóm $n_m$, tần số tích luỹ trước đó $cf_{m-1}$):</p>
+                            <p>$$Q_p = u_m + \\dfrac{\\dfrac{pn}{4} - cf_{m-1}}{n_m}(u_{m+1} - u_m)$$</p>
+                            <div class="example-box">
+                                <strong>Ví dụ:</strong> Khoảng tứ phân vị $\\Delta_Q$ cho biết độ phân tán của $50\\%$ số liệu ở giữa (giữa $Q_1$ và $Q_3$) và ít bị ảnh hưởng bởi các giá trị ngoại lệ hơn khoảng biến thiên.
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                so: 10,
+                tieuDe: "Bài 10. Phương sai và độ lệch chuẩn",
+                cards: [
+                    {
+                        tieuDeCard: "1. Số trung bình và phương sai của mẫu số liệu ghép nhóm",
+                        noiDung: `
+                            <p>Gọi $x_i$ là giá trị đại diện của nhóm $[a_i; a_{i+1})$ với tần số $n_i$, cỡ mẫu $n = n_1 + n_2 + \\dots + n_k$:</p>
+                            <ul>
+                                <li><strong>Số trung bình:</strong> $\\bar{x} = \\dfrac{n_1x_1 + n_2x_2 + \\dots + n_kx_k}{n}$.</li>
+                                <li><strong>Phương sai:</strong> $s^2 = \\dfrac{1}{n}\\left[n_1(x_1 - \\bar{x})^2 + n_2(x_2 - \\bar{x})^2 + \\dots + n_k(x_k - \\bar{x})^2\\right]$.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        tieuDeCard: "2. Độ lệch chuẩn & Ý nghĩa thực tiễn",
+                        noiDung: `
+                            <ul>
+                                <li><strong>Độ lệch chuẩn:</strong> $s = \\sqrt{s^2}$.</li>
+                                <li><strong>Ý nghĩa:</strong> Độ lệch chuẩn có cùng đơn vị với mẫu số liệu gốc. Khi so sánh hai mẫu số liệu cùng đơn vị và có số trung bình gần bằng nhau, mẫu nào có độ lệch chuẩn nhỏ hơn thì mức độ phân tán quanh số trung bình thấp hơn (đồng đều hơn).</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Ví dụ:</strong> Nếu hai lớp có điểm trung bình môn Toán đều là $7{,}5$, lớp có độ lệch chuẩn $s_1 = 0{,}8$ có điểm số tập trung và ổn định hơn lớp có $s_2 = 1{,}6$.
+                            </div>
+                        `
+                    }
+                ]
+            }
+        ];
+
+        const container = document.getElementById("noi-dung-chinh");
+
+        danhSachBai.forEach((bai, index) => {
+            const nutTruoc = index > 0
+                ? `<button class="nav-btn" onclick="moBai(${danhSachBai[index - 1].so})">← Quay lại Bài ${danhSachBai[index - 1].so}</button>`
+                : `<span></span>`;
+
+            const nutSau = index < danhSachBai.length - 1
+                ? `<button class="nav-btn" onclick="moBai(${danhSachBai[index + 1].so})">Bài tiếp theo: Bài ${danhSachBai[index + 1].so} →</button>`
+                : `<span></span>`;
+
+            const cardsHTML = bai.cards.map(c => `
+                <div class="card">
+                    <h3>${c.tieuDeCard}</h3>
+                    ${c.noiDung}
+                </div>
+            `).join("");
+
+            const sectionHTML = `
+                <section id="bai-${bai.so}" class="lesson-section ${bai.so === 1 ? 'active' : ''}">
+                    <div class="card">
+                        <h1>${bai.tieuDe}</h1>
+                    </div>
+                    ${cardsHTML}
+                    <div class="lesson-navigation">
+                        ${nutTruoc}
+                        ${nutSau}
+                    </div>
+                </section>
+            `;
+            container.insertAdjacentHTML("beforeend", sectionHTML);
+        });
+
+        function moBai(soBai) {
+            document.querySelectorAll(".lesson-section").forEach(sec => {
+                sec.classList.remove("active");
+            });
+            const baiCanMo = document.getElementById(`bai-${soBai}`);
+            if (baiCanMo) {
+                baiCanMo.classList.add("active");
+            }
+
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.classList.remove("active");
+                if (Number(link.dataset.bai) === soBai) {
+                    link.classList.add("active");
+                }
+            });
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
 </body>
 
 </html>
